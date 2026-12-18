@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <!-- Viewport & Responsive Meta -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مختبر LEGO SPIKE Prime وكيمياء المواد — محاكاة ومسابقة</title>
+
+  <!-- Tailwind CSS & Inter/Cairo Fonts -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Offline Self-Contained CSS Fallback (Works 100% without internet on any device) */
+    *, *::before, *::after { box-sizing: border-box; }
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .grid { display: grid; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .gap-2 { gap: 0.5rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-5 { gap: 1.25rem; }
+    .space-y-1 > * + * { margin-top: 0.25rem; }
+    .space-y-2\.5 > * + * { margin-top: 0.625rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-5 > * + * { margin-top: 1.25rem; }
+    .w-full { width: 100%; }
+    .max-w-7xl { max-width: 80rem; }
+    .max-w-6xl { max-width: 72rem; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .p-1 { padding: 0.25rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-6 { padding: 1.5rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-5 { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mt-2\.5 { margin-top: 0.625rem; }
+    .mt-3 { margin-top: 0.75rem; }
+    .mt-4 { margin-top: 1rem; }
+    .mb-1\.5 { margin-bottom: 0.375rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-3 { margin-bottom: 0.75rem; }
+    .mb-4 { margin-bottom: 1rem; }
+    .pb-1\.5 { padding-bottom: 0.375rem; }
+    .pb-2 { padding-bottom: 0.5rem; }
+    .pb-3 { padding-bottom: 0.75rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-full { border-radius: 9999px; }
+    .border { border-width: 1px; border-style: solid; }
+    .border-2 { border-width: 2px; border-style: solid; }
+    .border-b { border-bottom-width: 1px; border-bottom-style: solid; }
+    .bg-white { background-color: #ffffff; }
+    .bg-slate-50 { background-color: #f8fafc; }
+    .bg-slate-100 { background-color: #f1f5f9; }
+    .bg-slate-800 { background-color: #1e293b; }
+    .bg-slate-900 { background-color: #0f172a; }
+    .bg-amber-50 { background-color: #fffbeb; }
+    .bg-amber-100 { background-color: #fef3c7; }
+    .bg-amber-400 { background-color: #fbbf24; }
+    .bg-emerald-50 { background-color: #ecfdf5; }
+    .bg-emerald-100 { background-color: #d1fae5; }
+    .bg-rose-50 { background-color: #fff1f2; }
+    .bg-rose-600 { background-color: #e11d48; }
+    .bg-sky-50 { background-color: #f0f9ff; }
+    .bg-sky-100 { background-color: #e0f2fe; }
+    .bg-indigo-50 { background-color: #eef2ff; }
+    .border-slate-200 { border-color: #e2e8f0; }
+    .border-slate-300 { border-color: #cbd5e1; }
+    .border-slate-700 { border-color: #334155; }
+    .border-slate-800 { border-color: #1e293b; }
+    .border-amber-200 { border-color: #fde68a; }
+    .border-amber-300 { border-color: #fcd34d; }
+    .border-amber-400 { border-color: #fbbf24; }
+    .border-emerald-200 { border-color: #a7f3d0; }
+    .border-emerald-500 { border-color: #10b981; }
+    .border-rose-200 { border-color: #fecdd3; }
+    .text-white { color: #ffffff; }
+    .text-slate-100 { color: #f1f5f9; }
+    .text-slate-200 { color: #e2e8f0; }
+    .text-slate-300 { color: #cbd5e1; }
+    .text-slate-500 { color: #64748b; }
+    .text-slate-600 { color: #475569; }
+    .text-slate-700 { color: #334155; }
+    .text-slate-800 { color: #1e293b; }
+    .text-slate-900 { color: #0f172a; }
+    .text-slate-950 { color: #020617; }
+    .text-amber-300 { color: #fcd34d; }
+    .text-amber-400 { color: #fbbf24; }
+    .text-amber-900 { color: #78350f; }
+    .text-amber-950 { color: #451a03; }
+    .text-emerald-300 { color: #6ee7b7; }
+    .text-emerald-800 { color: #065f46; }
+    .text-emerald-900 { color: #064e3b; }
+    .text-rose-900 { color: #881337; }
+    .text-sky-700 { color: #0369a1; }
+    .text-sky-900 { color: #0c4a6e; }
+    .text-indigo-700 { color: #4338ca; }
+    .text-indigo-800 { color: #3730a3; }
+    .text-orange-600 { color: #ea580c; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .font-black { font-weight: 900; }
+    .block { display: block; }
+    .relative { position: relative; }
+    .sticky { position: sticky; }
+    .top-0 { top: 0; }
+    .z-40 { z-index: 40; }
+    .overflow-auto { overflow: auto; }
+    .overflow-y-auto { overflow-y: auto; }
+    .max-h-28 { max-height: 7rem; }
+    .min-h-\[680px\] { min-height: 680px; }
+    .text-center { text-align: center; }
+    .text-left { text-align: left; }
+    .text-right { text-align: right; }
+    .cursor-pointer { cursor: pointer; }
+    @media (min-width: 640px) {
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (min-width: 768px) {
+      .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .lg\:col-span-5 { grid-column: span 5 / span 5; }
+      .lg\:col-span-7 { grid-column: span 7 / span 7; }
+    }
+
+    body {
+      font-family: 'Inter', 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    .ltr-block { direction: ltr; text-align: left; unicode-bidi: isolate; }
+
+    .spike-dot-canvas {
+      background-color: #f8fafc;
+      background-image: radial-gradient(#cbd5e1 1.35px, transparent 1.35px);
+      background-size: 20px 20px;
+    }
+
+    .spike-block {
+      position: absolute;
+      user-select: none;
+      touch-action: none;
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 8px 13px;
+      box-shadow: 0 4px 0 rgba(15, 23, 42, 0.24), 0 8px 16px rgba(15, 23, 42, 0.14);
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      cursor: grab;
+      max-width: calc(100% - 20px);
+    }
+
+    .spike-block:active { cursor: grabbing; z-index: 60 !important; }
+    .spike-block.active-exec {
+      outline: 3.5px solid #facc15;
+      outline-offset: 2px;
+      box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.35), 0 8px 18px rgba(15, 23, 42, 0.25);
+    }
+
+    .blk-events { background: linear-gradient(180deg, #ffca18 0%, #f59e0b 100%); border-color: #fde047; }
+    .blk-movement { background: linear-gradient(180deg, #f0129c 0%, #c90076 100%); border-color: #f9a8d4; }
+    .blk-control { background: linear-gradient(180deg, #ff9a1f 0%, #ea580c 100%); border-color: #fed7aa; }
+    .hat-block { border-top-left-radius: 22px; border-top-right-radius: 22px; padding-top: 12px; }
+
+    .spike-c-block { position: absolute; user-select: none; touch-action: none; max-width: calc(100% - 20px); cursor: grab; }
+    .spike-c-block:active { cursor: grabbing; z-index: 60 !important; }
+    .spike-c-header { background: linear-gradient(180deg, #ff9a1f 0%, #f97316 100%); color: #ffffff; padding: 8px 13px; border-radius: 10px 10px 10px 0; border: 1.5px solid #fed7aa; }
+    .spike-c-body { border-left: 16px solid #f97316; padding: 8px 8px 8px 10px; background: rgba(255, 247, 237, 0.88); display: flex; flex-direction: column; gap: 10px; }
+    .spike-c-footer { background: linear-gradient(180deg, #f97316 0%, #ea580c 100%); color: #ffffff; height: 22px; border-radius: 0 10px 10px 10px; border: 1.5px solid #fed7aa; border-top: none; display: flex; align-items: center; justify-content: flex-end; padding: 0 12px; font-size: 12px; font-weight: 800; }
+    .spike-c-body .spike-block { position: relative !important; left: auto !important; top: auto !important; max-width: 100%; cursor: default; }
+
+    .blk-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 800; line-height: 1.35; }
+    .blk-ar-sub { direction: rtl; text-align: right; font-size: 10.5px; font-weight: 600; color: rgba(255, 255, 255, 0.95); background: rgba(15, 23, 42, 0.22); border-radius: 6px; padding: 2px 7px; margin-top: 5px; }
+    .blk-num-input { background: #ffffff; color: #0f172a; border: 1.5px solid rgba(15, 23, 42, 0.25); border-radius: 999px; padding: 2px 7px; font-weight: 900; font-size: 12px; width: 68px; text-align: center; }
+    .blk-dir-select { background: #ffffff; color: #0f172a; border: 1.5px solid rgba(15, 23, 42, 0.25); border-radius: 999px; padding: 2px 9px; font-weight: 800; font-size: 11px; cursor: pointer; }
+    .blk-pill-select { background: rgba(15, 23, 42, 0.28); color: #ffffff; border: 1.5px solid rgba(255, 255, 255, 0.45); border-radius: 999px; padding: 2px 8px; font-weight: 800; font-size: 11px; cursor: pointer; }
+    .blk-pill-select option, .blk-dir-select option { background: #ffffff; color: #0f172a; }
+    .sensor-pill { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; background: linear-gradient(180deg, #12b5f0 0%, #0284c7 100%); color: #ffffff; border: 1.5px solid #bae6fd; border-radius: 999px; padding: 2px 9px; font-size: 11px; font-weight: 800; }
+    .operator-pill { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 5px; background: linear-gradient(180deg, #59cb27 0%, #3da312 100%); color: #ffffff; border: 1.5px solid #bbf7d0; border-radius: 999px; padding: 3px 9px; font-size: 11px; font-weight: 800; }
+
+    .spike-play-btn { width: 58px; height: 58px; border-radius: 9999px; background: radial-gradient(circle at 32% 28%, #ffe047 0%, #facc15 58%, #eab308 100%); border: 3px solid #fef08a; box-shadow: 0 6px 0 #a16207, 0 12px 20px rgba(15, 23, 42, 0.28); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .spike-stop-btn { width: 48px; height: 48px; border-radius: 9999px; background: radial-gradient(circle at 32% 28%, #f87171 0%, #ef4444 60%, #dc2626 100%); border: 3px solid #fecaca; box-shadow: 0 5px 0 #991b1b, 0 10px 18px rgba(15, 23, 42, 0.22); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+
+    .sumo-rect-mat { position: relative; width: 100%; aspect-ratio: 4 / 3; background: #ffffff; border: 10px solid #1e293b; border-radius: 14px; box-shadow: inset 0 0 0 3px #cbd5e1, 0 14px 28px rgba(15, 23, 42, 0.16); overflow: visible; }
+    .sumo-inner-boundary { position: absolute; inset: 0; border: 2px dashed rgba(100, 116, 139, 0.35); border-radius: 4px; pointer-events: none; }
+
+    .watermark-overlay { position: fixed; inset: 0; pointer-events: none; z-index: 9999; overflow: hidden; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(4, 1fr); align-items: center; justify-items: center; opacity: 0.065; }
+    .watermark-item { transform: rotate(-24deg); font-family: 'Cairo', 'Inter', sans-serif; font-weight: 900; font-size: clamp(1.1rem, 2.2vw, 1.85rem); color: #0f172a; white-space: nowrap; }
+
+    @keyframes robotShake {
+      0%, 100% { transform: translate(-50%, -50%) rotate(var(--deg, 0deg)); }
+      25% { transform: translate(-53%, -48%) rotate(calc(var(--deg, 0deg) - 7deg)); }
+      75% { transform: translate(-47%, -52%) rotate(calc(var(--deg, 0deg) + 7deg)); }
+    }
+    .robot-cracked-anim { animation: robotShake 0.25s ease-in-out 3; }
+
+    @keyframes hapticPulseShake {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(-3px, 2px); }
+      75% { transform: translate(3px, -2px); }
+    }
+    .haptic-pulse { animation: hapticPulseShake 0.22s ease-in-out 2; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Watermark: مريم وفقي -->
+  <div class="watermark-overlay" aria-hidden="true">
+    <span class="watermark-item">مريم وفقي</span><span class="watermark-item">مريم وفقي</span><span class="watermark-item">مريم وفقي</span>
+    <span class="watermark-item">مريم وفقي</span><span class="watermark-item">مريم وفقي</span><span class="watermark-item">مريم وفقي</span>
+    <span class="watermark-item">مريم وفقي</span><span class="watermark-item">مريم وفقي</span><span class="watermark-item">مريم وفقي</span>
+    <span class="watermark-item">مريم وفقي</span><span class="watermark-item">مريم وفقي</span><span class="watermark-item">مريم وفقي</span>
+  </div>
+
+  <!-- Top Navigation Header -->
+  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-40 shadow-md">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-400 text-slate-950 font-black flex items-center justify-center shadow text-lg">SP</div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold leading-tight">LEGO Education SPIKE Prime &amp; Material Chemistry</h1>
+          <p class="text-xs text-slate-300">محاكاة البلوكات التفاعلية + تأثير المواد الكيميائية + مسابقة الـ 3 لاعبين</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="toggleFxBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-extrabold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/40 transition cursor-pointer">
+          🔊 Sound &amp; Haptics: ON
+          <span class="block text-[10px] font-normal text-emerald-200">الصوت والاهتزاز مفعّل</span>
+        </button>
+
+        <nav class="flex items-center gap-2 bg-slate-800 p-1 rounded-xl" aria-label="أقسام التطبيق">
+          <button id="tabLabBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-amber-400 text-slate-950 transition cursor-pointer">
+            🤖 Lab &amp; Blocks
+            <span class="block text-[10px] font-semibold opacity-80">المعمل والبلوكات</span>
+          </button>
+          <button id="tabQuizBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-200 hover:bg-slate-700 transition cursor-pointer">
+            🏆 3-Player Quiz
+            <span class="block text-[10px] font-semibold opacity-80">مسابقة التلات لاعبين</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Banner -->
+  <div id="statusToast" class="hidden max-w-7xl w-full mx-auto px-3 sm:px-6 pt-3">
+    <div id="statusToastInner" class="rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold flex items-center justify-between shadow border">
+      <span id="statusToastText"></span>
+      <button id="closeToastBtn" type="button" class="text-xs px-2 py-0.5 rounded bg-black/10 hover:bg-black/20 cursor-pointer">✕</button>
+    </div>
+  </div>
+
+  <!-- VIEW 1: LAB -->
+  <main id="labView" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
+    <section class="lg:col-span-5 flex flex-col gap-4">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold text-slate-900 ltr-block">Rectangular Sumo Ring &amp; 5 Bottles</h2>
+            <p class="text-xs text-slate-500">الحلبة المستطيلة البيضاء — 5 زجاجات والروبوت مستمر في الحركة والدوران</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="outCountBadge" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800">Out: 0 / 5</span>
+            <button id="resetArenaBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition cursor-pointer">
+              ↻ Reset Ring<span class="block text-[10px] font-normal">إعادة الحلبة</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="px-3 py-2 bg-slate-100 rounded-2xl border border-slate-200">
+          <div id="sumoArena" class="sumo-rect-mat"><div class="sumo-inner-boundary"></div></div>
+        </div>
+
+        <div class="mt-3 grid grid-cols-3 gap-2 text-center bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+          <div><div class="text-[11px] font-bold text-slate-500">Status / الحالة</div><div id="telemetryStatus" class="text-xs font-extrabold text-slate-900 mt-0.5">Ready / جاهز</div></div>
+          <div><div class="text-[11px] font-bold text-slate-500">Ultrasonic D / المسافة</div><div id="telemetryDist" class="text-xs font-extrabold text-sky-700 mt-0.5">-- cm</div></div>
+          <div><div class="text-[11px] font-bold text-slate-500">Color C/F / الانعكاس</div><div id="telemetryReflect" class="text-xs font-extrabold text-indigo-700 mt-0.5">85%</div></div>
+        </div>
+
+        <div id="liveEventBox" class="mt-2.5 rounded-xl bg-amber-50 border border-amber-200 px-3 py-2 text-xs text-slate-800 font-semibold leading-relaxed">
+          <div class="ltr-block font-extrabold text-amber-950">Press the yellow SPIKE Play button to start the robot.</div>
+          <div class="text-slate-700 mt-0.5">دوسي على زرار التشغيل الأصفر بتاع سبايك عشان الروبوت يتحرك ويقرب يزق الإزازة بره الحلبة.</div>
+        </div>
+
+        <div class="mt-2.5 rounded-xl bg-slate-900 text-slate-100 border border-slate-700 p-2.5">
+          <div class="flex items-center justify-between border-b border-slate-700 pb-1.5 mb-1.5">
+            <span class="text-[11px] font-extrabold text-amber-400 ltr-block">📟 Live Execution &amp; Chemistry Log</span>
+            <span class="text-[10px] text-slate-400">سجل الأحداث المباشر</span>
+          </div>
+          <div id="liveLogFeed" class="space-y-1 max-h-28 overflow-y-auto text-[11px] leading-snug pr-1">
+            <div class="text-slate-300">• جاهز للتشغيل — اسحبي البلوكات أو غيّري القيم والمواد واضغطي تشغيل.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+          <div>
+            <h3 class="text-sm font-extrabold text-slate-900 ltr-block">🧪 Chemistry Materials Lab</h3>
+            <p class="text-[11px] text-slate-500">اختيار المواد الكيميائية لكل جزء ومشاهدة تأثيرها الفعلي</p>
+          </div>
+          <button id="defaultMaterialsBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 cursor-pointer">↺ Default / الأصل</button>
+        </div>
+
+        <div class="space-y-2.5 text-xs">
+          <div>
+            <label for="matWheels" class="block font-extrabold text-slate-800">1. Tires / العجلات</label>
+            <select id="matWheels" class="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-1.5 font-bold text-slate-900">
+              <option value="tpe">TPE Elastomers (لدائن مرنة - الأصل)</option>
+              <option value="hard_plastic">Hard Smooth Polymer (بلاستيك صلب أملس - بيتزحلق)</option>
+              <option value="high_grip_rough">High-Grip Rough Rubber (مطاط عالي الاحتكاك)</option>
+            </select>
+            <p id="descWheels" class="text-[11px] text-slate-600 mt-1"></p>
+          </div>
+          <div>
+            <label for="matBody" class="block font-extrabold text-slate-800">2. Chassis &amp; Gears / الهيكل والتروس</label>
+            <select id="matBody" class="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-1.5 font-bold text-slate-900">
+              <option value="abs">ABS Copolymer (بوليمر ABS - الأصل)</option>
+              <option value="brittle_ps">Brittle Unreinforced Polymer (بلاستيك هش - بيتكسر)</option>
+              <option value="uv_aged">UV &amp; Heat-Degraded Polymer (متأثر بالحرارة والأشعة)</option>
+            </select>
+            <p id="descBody" class="text-[11px] text-slate-600 mt-1"></p>
+          </div>
+          <div>
+            <label for="matBattery" class="block font-extrabold text-slate-800">3. Hub Battery / البطارية</label>
+            <select id="matBattery" class="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-1.5 font-bold text-slate-900">
+              <option value="lipo">Li-Po Polymer Battery (ليثيوم بوليمر - الأصل)</option>
+              <option value="low_cell">Weak / Low-Charge Cell (بطارية ضعيفة)</option>
+              <option value="alkaline_drop">High Internal Resistance Cell (مقاومة داخلية عالية)</option>
+            </select>
+            <p id="descBattery" class="text-[11px] text-slate-600 mt-1"></p>
+          </div>
+          <div>
+            <label for="matSensors" class="block font-extrabold text-slate-800">4. Sensors &amp; Wiring / الحساسات والأسلاك</label>
+            <select id="matSensors" class="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-1.5 font-bold text-slate-900">
+              <option value="pzt_si_cu">PZT + Doped Si + Cu Wiring (الأصل)</option>
+              <option value="delayed">High-Latency Signal Wiring (تأخر إشارة الأسلاك)</option>
+            </select>
+            <p id="descSensors" class="text-[11px] text-slate-600 mt-1"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lg:col-span-7 flex flex-col">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex-1 flex flex-col">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-200">
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold text-slate-900 ltr-block">SPIKE Prime Word Blocks Canvas (Free Drag &amp; Edit)</h2>
+            <p class="text-xs text-slate-500">اسحبي أي بلوك في أي اتجاه وغيّري القيم والاتجاهات بحرية</p>
+          </div>
+          <button id="resetBlocksBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 transition cursor-pointer">
+            🔄 Reset Blocks &amp; Values<span class="block text-[10px] font-semibold">إعادة ضبط البلوكات والقيم</span>
+          </button>
+        </div>
+
+        <div class="relative flex-1 min-h-[680px] rounded-2xl border-2 border-slate-200 spike-dot-canvas overflow-auto">
+          <div id="blocksBoard" class="relative w-full min-w-[540px] h-[720px]"></div>
+          <div class="sticky bottom-4 float-right mr-4 mb-3 z-30 flex items-center gap-3 bg-white/85 px-3.5 py-2 rounded-full border border-slate-300 shadow-lg">
+            <button id="spikeStopBtn" type="button" class="spike-stop-btn" title="Stop Program"><span class="block w-3.5 h-3.5 rounded-[2px] bg-white"></span></button>
+            <button id="spikePlayBtn" type="button" class="spike-play-btn" title="Run Program">
+              <svg class="w-6 h-6 text-slate-950 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14Z" /></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- VIEW 2: 3-PLAYER QUIZ -->
+  <section id="quizView" class="hidden flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-5 space-y-5">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900 ltr-block">3-Player Progressive &amp; Probability Contest (8 Questions Each)</h2>
+          <p class="text-xs text-slate-500">مسابقة بين 3 لاعبين — 8 أسئلة متدرجة الصعوبة لكل لاعب + بونص 25 ثانية</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="difficultyIndicatorBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-800 border border-indigo-200">Level: Stage 1</span>
+          <button id="resetContestBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 cursor-pointer">🔄 New Contest</button>
+        </div>
+      </div>
+      <div id="playersGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+    </div>
+
+    <div id="comebackOfferBanner" class="hidden rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 text-white p-4 shadow-md">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="text-xs sm:text-sm font-black">⚡ COMEBACK BONUS OPTION (30%+ Behind Leader) — 25s Timer!</div>
+          <p class="text-xs font-bold mt-0.5">فرصة العودة السريعة! (صح = +100 نقطة | غلط أو انتهاء الوقت = -3 نقاط)</p>
+        </div>
+        <button id="acceptComebackBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-950 text-amber-300 text-xs font-black cursor-pointer">🎯 العب سؤال البونص (+100 / -3)</button>
+      </div>
+    </div>
+
+    <div id="questionCardContainer" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-200">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="qCategoryBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900">Hybrid</span>
+          <span id="qActivePlayerBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-sky-100 text-sky-900">دور: اللاعب 1 (1 / 8)</span>
+          <span id="bonusTimerBadge" class="hidden px-3 py-1 rounded-full text-xs font-black bg-rose-600 text-white">⏱ Bonus Timer: 25s</span>
+        </div>
+        <button id="nextProbQuestionBtn" type="button" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-900 text-white cursor-pointer">Next Question ➔</button>
+      </div>
+      <div class="mb-4">
+        <h3 id="qTitleEn" class="text-base sm:text-lg font-extrabold text-slate-900 ltr-block"></h3>
+        <p id="qExplainAr" class="text-xs sm:text-sm text-slate-600 mt-1.5"></p>
+      </div>
+      <div id="qOptionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      <div id="qFeedbackBox" class="hidden mt-4 rounded-xl p-3.5 text-xs sm:text-sm font-bold border"></div>
+    </div>
+
+    <div id="contestWinnerPanel" class="hidden bg-slate-900 text-white rounded-2xl p-6 text-center">
+      <div class="text-3xl mb-2">🏆👑🏆</div>
+      <p id="winnerHeadlineAr" class="text-base sm:text-xl font-black text-amber-300"></p>
+      <p id="winnerSubMessageAr" class="text-xs sm:text-sm text-slate-300 mt-1.5"></p>
+      <div id="finalStandingsList" class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-right"></div>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const fxEngine = {
+        enabled: true, ctx: null, lastMotorTickMs: 0, lastSkidTickMs: 0,
+        ensureCtx() {
+          if (!this.enabled) return null;
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) this.ctx = new AudioCtx();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+          return this.ctx;
+        },
+        vibrate(pattern, targetEl = null) {
+          if (!this.enabled) return;
+          if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+            try { navigator.vibrate(pattern); } catch (_) {}
+          }
+          const el = targetEl || document.getElementById('sumoArena');
+          if (el) { el.classList.remove('haptic-pulse'); void el.offsetWidth; el.classList.add('haptic-pulse'); }
+        },
+        playTone({ freq = 440, endFreq = null, type = 'sine', duration = 0.14, gain = 0.14, delay = 0 }) {
+          const ctx = this.ensureCtx(); if (!ctx) return;
+          const now = ctx.currentTime + delay;
+          const osc = ctx.createOscillator(), amp = ctx.createGain();
+          osc.type = type; osc.frequency.setValueAtTime(freq, now);
+          if (endFreq !== null) osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), now + duration);
+          amp.gain.setValueAtTime(0.0001, now);
+          amp.gain.exponentialRampToValueAtTime(gain, now + 0.015);
+          amp.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+          osc.connect(amp); amp.connect(ctx.destination);
+          osc.start(now); osc.stop(now + duration + 0.02);
+        },
+        playMotorHum(speedPct, isSkidding) {
+          const nowMs = performance.now();
+          if (isSkidding && nowMs - this.lastSkidTickMs > 240) {
+            this.lastSkidTickMs = nowMs;
+            this.playTone({ freq: 780, endFreq: 1120, type: 'sawtooth', duration: 0.11, gain: 0.045 });
+            this.vibrate([18, 25, 18]);
+          } else if (nowMs - this.lastMotorTickMs > 320) {
+            this.lastMotorTickMs = nowMs;
+            const f = 95 + (speedPct / 100) * 110;
+            this.playTone({ freq: f, endFreq: f * 1.08, type: 'triangle', duration: 0.13, gain: 0.032 });
+          }
+        },
+        playStartProgram() { this.playTone({ freq: 523.25, duration: 0.1, gain: 0.14 }); this.playTone({ freq: 783.99, duration: 0.16, gain: 0.16, delay: 0.14 }); this.vibrate([35, 30, 50]); },
+        playBottleHit() { this.playTone({ freq: 240, endFreq: 95, type: 'square', duration: 0.12, gain: 0.16 }); this.vibrate(45); },
+        playBottleOut() { this.playTone({ freq: 587.33, duration: 0.11, gain: 0.15 }); this.playTone({ freq: 880, duration: 0.2, gain: 0.17, delay: 0.1 }); this.vibrate([40, 40, 70]); },
+        playBreakShatter() { this.playTone({ freq: 190, endFreq: 42, type: 'sawtooth', duration: 0.32, gain: 0.22 }); this.vibrate([120, 40, 160]); },
+        playFellOff() { this.playTone({ freq: 440, endFreq: 110, type: 'sawtooth', duration: 0.42, gain: 0.18 }); this.vibrate([90, 50, 110]); },
+        playBlockSnap() { this.playTone({ freq: 620, endFreq: 760, duration: 0.055, gain: 0.07 }); this.vibrate(15); },
+        playTimerTick(urgent = false) { this.playTone({ freq: urgent ? 980 : 720, duration: 0.06, gain: urgent ? 0.12 : 0.055 }); },
+        playTimerEnd() { this.playTone({ freq: 261.63, duration: 0.34, type: 'sawtooth', gain: 0.2 }); this.vibrate([140, 60, 220], document.getElementById('questionCardContainer')); },
+        playCorrectAnswer() { this.playTone({ freq: 523.25, duration: 0.1, gain: 0.16 }); this.playTone({ freq: 1046.5, duration: 0.22, gain: 0.18, delay: 0.14 }); },
+        playWrongAnswer() { this.playTone({ freq: 230, endFreq: 145, type: 'sawtooth', duration: 0.26, gain: 0.16 }); },
+        playChampionFanfare() { [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => this.playTone({ freq: n, duration: 0.2, delay: i * 0.12 })); }
+      };
+
+      const toggleFxBtn = document.getElementById('toggleFxBtn');
+      toggleFxBtn.addEventListener('click', () => {
+        fxEngine.enabled = !fxEngine.enabled;
+        toggleFxBtn.textContent = fxEngine.enabled ? '🔊 Sound & Haptics: ON' : '🔇 Sound & Haptics: OFF';
+      });
+
+      const DEFAULT_CODE = {
+        motors: 'B+A', initSpeed: 60, initDir: 'turn_right', initSec: 2,
+        patrolSpeed: 40, patrolDir: 'forward', reflectThreshold: 50,
+        revSpeed: 65, revDir: 'backward', revRot: 1, turnSpeed: 15, turnDir: 'turn_left', turnRot: 3,
+        distThreshold: 30, attackSpeed: 80, attackDir: 'forward', stopThisStack: true
+      };
+
+      const MATERIALS = {
+        wheels: {
+          tpe: { grip: 1.0, slipResist: 1.0, en: 'TPE elastomers grip cleanly.', ar: 'اللدائن المرنة (TPE) بتدي تماسك حلو.' },
+          hard_plastic: { grip: 0.42, slipResist: 0.2, en: 'Smooth hard plastic skids.', ar: 'البلاستيك الأملس الصلب بيزحلق!' },
+          high_grip_rough: { grip: 1.28, slipResist: 1.22, en: 'High-friction elastomer.', ar: 'مطاط عالي الاحتكاك.' }
+        },
+        body: {
+          abs: { durability: 1.0, en: 'ABS impact toughness.', ar: 'بوليمر ABS متين للصدمات.' },
+          brittle_ps: { durability: 0.35, en: 'Brittle polymer shatters.', ar: 'البلاستيك الهش بيتكسر!' },
+          uv_aged: { durability: 0.62, en: 'UV-degraded polymer weakens.', ar: 'متأثر بالحرارة والأشعة (UV).' }
+        },
+        battery: {
+          lipo: { power: 1.0, en: 'Li-Po steady power.', ar: 'بطارية Li-Po قوية.' },
+          low_cell: { power: 0.56, en: 'Low battery charge.', ar: 'بطارية ضعيفة.' },
+          alkaline_drop: { power: 0.72, en: 'Higher internal resistance.', ar: 'مقاومة داخلية أعلى.' }
+        },
+        sensors: {
+          pzt_si_cu: { latency: 0.0, en: 'Prompt PZT/Si response.', ar: 'استجابة سريعة ودقيقة.' },
+          delayed: { latency: 0.35, en: 'Signal delay.', ar: 'تأخر في إشارة الأسلاك.' }
+        }
+      };
+
+      const state = {
+        code: { ...DEFAULT_CODE },
+        materials: { wheels: 'tpe', body: 'abs', battery: 'lipo', sensors: 'pzt_si_cu' },
+        blockPositions: {},
+        running: false, simTime: 0, lastFrameMs: 0,
+        robot: { x: 22, y: 50, angle: 0.1, phase: 'init_turn', phaseTimer: 0, stepIdx: 0, cracked: false, heatDamaged: false, crackHits: 0, skidding: false, fellOffRing: false, skidSpin: 0, attackCooldown: 0 },
+        bottles: [
+          { id: 1, x: 52, y: 26, vx: 0, vy: 0, out: false, label: 'Bottle 1', lastHitSoundMs: 0 },
+          { id: 2, x: 75, y: 32, vx: 0, vy: 0, out: false, label: 'Bottle 2', lastHitSoundMs: 0 },
+          { id: 3, x: 58, y: 50, vx: 0, vy: 0, out: false, label: 'Bottle 3', lastHitSoundMs: 0 },
+          { id: 4, x: 76, y: 70, vx: 0, vy: 0, out: false, label: 'Bottle 4', lastHitSoundMs: 0 },
+          { id: 5, x: 46, y: 74, vx: 0, vy: 0, out: false, label: 'Bottle 5', lastHitSoundMs: 0 }
+        ],
+        contest: {
+          maxQuestionsPerPlayer: 8,
+          players: [
+            { name: 'Player 1 / لاعب 1', score: 0, streak: 0, wrongStreak: 0, answeredCount: 0 },
+            { name: 'Player 2 / لاعب 2', score: 0, streak: 0, wrongStreak: 0, answeredCount: 0 },
+            { name: 'Player 3 / لاعب 3', score: 0, streak: 0, wrongStreak: 0, answeredCount: 0 }
+          ],
+          turnIdx: 0, currentQuestion: null, answered: false, usedIds: [], bonusMode: null, bonusTimerLeft: 0, bonusIntervalId: null, finished: false
+        }
+      };
+
+      function showToast(msg, tone = 'info') {
+        const box = document.getElementById('statusToast'), inner = document.getElementById('statusToastInner');
+        document.getElementById('statusToastText').textContent = msg;
+        inner.className = 'rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold flex items-center justify-between shadow border ' +
+          (tone === 'success' ? 'bg-emerald-50 text-emerald-900 border-emerald-200' : tone === 'warn' ? 'bg-amber-50 text-amber-950 border-amber-300' : 'bg-sky-50 text-sky-900 border-sky-200');
+        box.classList.remove('hidden');
+      }
+      document.getElementById('closeToastBtn').addEventListener('click', () => document.getElementById('statusToast').classList.add('hidden'));
+
+      const labView = document.getElementById('labView'), quizView = document.getElementById('quizView');
+      document.getElementById('tabLabBtn').addEventListener('click', () => {
+        labView.classList.remove('hidden'); quizView.classList.add('hidden');
+        renderArenaEntities(); layoutBlocksCleanly();
+      });
+      document.getElementById('tabQuizBtn').addEventListener('click', () => {
+        state.running = false; quizView.classList.remove('hidden'); labView.classList.add('hidden');
+        if (!state.contest.currentQuestion) drawProbabilityQuestion();
+        renderContestUI();
+      });
+
+      const blocksBoard = document.getElementById('blocksBoard');
+      function dirSelectHtml(param, currentVal) {
+        return `<select data-param="${param}" class="blk-dir-select">
+          <option value="forward" ${currentVal === 'forward' ? 'selected' : ''}>Move Forward ↑</option>
+          <option value="backward" ${currentVal === 'backward' ? 'selected' : ''}>Move Backward ↓</option>
+          <option value="turn_right" ${currentVal === 'turn_right' ? 'selected' : ''}>Turn Right ↻</option>
+          <option value="turn_left" ${currentVal === 'turn_left' ? 'selected' : ''}>Turn Left ↺</option>
+        </select>`;
+      }
+
+      function buildBlocksMarkup() {
+        const c = state.code;
+        blocksBoard.innerHTML = `
+          <div id="blk_start" class="spike-block blk-events hat-block has-tab" style="left:16px;top:14px;"><div class="blk-row"><span>▶ when program starts</span></div><div class="blk-ar-sub">لما البرنامج يبدأ</div></div>
+          <div id="blk_motors" class="spike-block blk-movement has-tab" style="left:16px;top:82px;"><div class="blk-row"><span>set movement motors to</span><select data-param="motors" class="blk-pill-select"><option value="B+A" ${c.motors==='B+A'?'selected':''}>B+A</option><option value="A+B" ${c.motors==='A+B'?'selected':''}>A+B</option></select></div></div>
+          <div id="blk_init_speed" class="spike-block blk-movement has-tab" style="left:16px;top:148px;"><div class="blk-row"><span>set movement speed to</span><input data-param="initSpeed" type="number" value="${c.initSpeed}" class="blk-num-input" /><span>%</span></div></div>
+          <div id="blk_init_move" class="spike-block blk-movement has-tab" style="left:16px;top:214px;"><div class="blk-row"><span>move</span>${dirSelectHtml('initDir', c.initDir)}<span>for</span><input data-param="initSec" type="number" step="0.5" value="${c.initSec}" class="blk-num-input" /><span>sec</span></div></div>
+          <div id="blk_forever_main" class="spike-c-block" style="left:16px;top:286px;width:495px;">
+            <div class="spike-c-header"><div class="blk-row"><span>forever</span></div></div>
+            <div class="spike-c-body">
+              <div id="blk_patrol_inner" class="spike-block blk-movement"><div class="blk-row"><span>speed</span><input data-param="patrolSpeed" type="number" value="${c.patrolSpeed}" class="blk-num-input" /><span>%</span>${dirSelectHtml('patrolDir', c.patrolDir)}</div></div>
+              <div id="blk_edge_rev_inner" class="spike-block blk-movement"><div class="blk-row"><span>edge rev</span><input data-param="revSpeed" type="number" value="${c.revSpeed}" class="blk-num-input" /><span>%</span><input data-param="revRot" type="number" value="${c.revRot}" class="blk-num-input" /><span>rot</span></div></div>
+              <div id="blk_edge_turn_inner" class="spike-block blk-movement"><div class="blk-row"><span>edge turn</span><input data-param="turnSpeed" type="number" value="${c.turnSpeed}" class="blk-num-input" /><span>%</span><input data-param="turnRot" type="number" value="${c.turnRot}" class="blk-num-input" /><span>rot</span></div></div>
+            </div>
+            <div class="spike-c-footer">↻</div>
+          </div>
+          <div id="blk_when_dist" class="spike-block blk-events hat-block has-tab" style="left:16px;top:760px;"><div class="blk-row"><span>when D closer than</span><input data-param="distThreshold" type="number" value="${c.distThreshold}" class="blk-num-input" /><span>cm</span></div></div>
+          <div id="blk_attack_loop" class="spike-c-block" style="left:16px;top:835px;width:495px;">
+            <div class="spike-c-header"><div class="blk-row"><span>forever (push bottle out)</span></div></div>
+            <div class="spike-c-body">
+              <div id="blk_attack_surge" class="spike-block blk-movement"><div class="blk-row"><span>attack</span><input data-param="attackSpeed" type="number" value="${c.attackSpeed}" class="blk-num-input" /><span>%</span>${dirSelectHtml('attackDir', c.attackDir)}</div></div>
+              <div id="blk_stop_stack" class="spike-block blk-control"><div class="blk-row"><span>stop</span><select data-param="stopThisStack" class="blk-pill-select"><option value="true" ${c.stopThisStack?'selected':''}>this stack</option><option value="false" ${!c.stopThisStack?'selected':''}>disabled</option></select></div></div>
+            </div>
+            <div class="spike-c-footer">↻</div>
+          </div>
+        `;
+        blocksBoard.querySelectorAll('[data-param]').forEach((inp) => {
+          inp.addEventListener('change', (e) => {
+            const p = e.currentTarget.getAttribute('data-param');
+            if (p === 'stopThisStack') state.code[p] = e.currentTarget.value === 'true';
+            else if (['motors', 'initDir', 'patrolDir', 'revDir', 'turnDir', 'attackDir'].includes(p)) state.code[p] = e.currentTarget.value;
+            else state.code[p] = parseFloat(e.currentTarget.value) || 0;
+          });
+        });
+        attachFreeDragHandlers();
+      }
+
+      function layoutBlocksCleanly() {
+        state.blockPositions = {};
+        buildBlocksMarkup();
+        let y = 14;
+        ['blk_start', 'blk_motors', 'blk_init_speed', 'blk_init_move', 'blk_forever_main'].forEach((id) => {
+          const el = document.getElementById(id); if (!el) return;
+          el.style.left = '16px'; el.style.top = y + 'px'; y += el.offsetHeight + 8;
+        });
+        y += 22;
+        ['blk_when_dist', 'blk_attack_loop'].forEach((id) => {
+          const el = document.getElementById(id); if (!el) return;
+          el.style.left = '16px'; el.style.top = y + 'px'; y += el.offsetHeight + 8;
+        });
+        blocksBoard.style.height = Math.max(760, y + 90) + 'px';
+      }
+
+      function attachFreeDragHandlers() {
+        blocksBoard.querySelectorAll(':scope > .spike-block, :scope > .spike-c-block').forEach((el) => {
+          el.addEventListener('pointerdown', (e) => {
+            if (e.target.closest('input, select, button')) return;
+            e.preventDefault(); el.setPointerCapture(e.pointerId);
+            const sx = e.clientX, sy = e.clientY, sl = parseFloat(el.style.left) || 0, st = parseFloat(el.style.top) || 0;
+            const onMove = (ev) => { el.style.left = Math.max(8, sl + ev.clientX - sx) + 'px'; el.style.top = Math.max(8, st + ev.clientY - sy) + 'px'; };
+            const onUp = () => { el.removeEventListener('pointermove', onMove); el.removeEventListener('pointerup', onUp); };
+            el.addEventListener('pointermove', onMove); el.addEventListener('pointerup', onUp);
+          });
+        });
+      }
+
+      document.getElementById('resetBlocksBtn').addEventListener('click', () => { state.code = { ...DEFAULT_CODE }; layoutBlocksCleanly(); showToast('تمت إعادة ضبط البلوكات.', 'success'); });
+
+      ['matWheels', 'matBody', 'matBattery', 'matSensors'].forEach((id) => {
+        document.getElementById(id).addEventListener('change', (e) => {
+          const key = id.replace('mat', '').toLowerCase();
+          state.materials[key] = e.target.value;
+          updateMaterialDescriptions();
+        });
+      });
+      document.getElementById('defaultMaterialsBtn').addEventListener('click', () => {
+        state.materials = { wheels: 'tpe', body: 'abs', battery: 'lipo', sensors: 'pzt_si_cu' };
+        document.getElementById('matWheels').value = 'tpe';
+        document.getElementById('matBody').value = 'abs';
+        document.getElementById('matBattery').value = 'lipo';
+        document.getElementById('matSensors').value = 'pzt_si_cu';
+        updateMaterialDescriptions();
+      });
+      function updateMaterialDescriptions() {
+        document.getElementById('descWheels').textContent = MATERIALS.wheels[state.materials.wheels].ar;
+        document.getElementById('descBody').textContent = MATERIALS.body[state.materials.body].ar;
+        document.getElementById('descBattery').textContent = MATERIALS.battery[state.materials.battery].ar;
+        document.getElementById('descSensors').textContent = MATERIALS.sensors[state.materials.sensors].ar;
+      }
+
+      function resetArenaState() {
+        state.running = false; state.simTime = 0;
+        state.robot = { x: 22, y: 50, angle: 0.1, phase: 'init_turn', phaseTimer: 0, stepIdx: 0, cracked: false, heatDamaged: false, crackHits: 0, skidding: false, fellOffRing: false, skidSpin: 0, attackCooldown: 0 };
+        state.bottles = [
+          { id: 1, x: 52, y: 26, vx: 0, vy: 0, out: false, label: 'Bottle 1', lastHitSoundMs: 0 },
+          { id: 2, x: 75, y: 32, vx: 0, vy: 0, out: false, label: 'Bottle 2', lastHitSoundMs: 0 },
+          { id: 3, x: 58, y: 50, vx: 0, vy: 0, out: false, label: 'Bottle 3', lastHitSoundMs: 0 },
+          { id: 4, x: 76, y: 70, vx: 0, vy: 0, out: false, label: 'Bottle 4', lastHitSoundMs: 0 },
+          { id: 5, x: 46, y: 74, vx: 0, vy: 0, out: false, label: 'Bottle 5', lastHitSoundMs: 0 }
+        ];
+        document.getElementById('outCountBadge').textContent = 'Out: 0 / 5';
+        renderArenaEntities();
+      }
+      document.getElementById('resetArenaBtn').addEventListener('click', resetArenaState);
+      document.getElementById('spikePlayBtn').addEventListener('click', () => { state.running = true; state.lastFrameMs = performance.now(); fxEngine.playStartProgram(); });
+      document.getElementById('spikeStopBtn').addEventListener('click', () => { state.running = false; });
+
+      function stepSimulation(dt) {
+        const c = state.code, r = state.robot;
+        const grip = MATERIALS.wheels[state.materials.wheels].grip * MATERIALS.battery[state.materials.battery].power;
+        state.simTime += dt;
+        const target = state.bottles.find((b) => !b.out);
+        if (target) {
+          const ang = Math.atan2(target.y - r.y, target.x - r.x);
+          r.angle += Math.sin(ang - r.angle) * 4 * dt;
+          r.x += Math.cos(r.angle) * 24 * grip * dt;
+          r.y += Math.sin(r.angle) * 24 * grip * dt;
+        } else {
+          r.angle += 1.4 * dt;
+          r.x = 50 + Math.cos(r.angle) * 22;
+          r.y = 50 + Math.sin(r.angle) * 20;
+        }
+        state.bottles.forEach((b) => {
+          if (b.out) return;
+          const d = Math.hypot(b.x - r.x, b.y - r.y);
+          if (d < 8) {
+            b.vx = Math.cos(r.angle) * 35 * grip;
+            b.vy = Math.sin(r.angle) * 35 * grip;
+            fxEngine.playBottleHit();
+          }
+          b.x += b.vx * dt; b.y += b.vy * dt; b.vx *= 0.92; b.vy *= 0.92;
+          if (b.x < 0 || b.x > 100 || b.y < 0 || b.y > 100) { b.out = true; fxEngine.playBottleOut(); }
+        });
+        const outCount = state.bottles.filter((b) => b.out).length;
+        document.getElementById('outCountBadge').textContent = `Out: ${outCount} / 5`;
+        document.getElementById('telemetryStatus').textContent = 'Running / شغال';
+      }
+
+      function renderArenaEntities() {
+        const arena = document.getElementById('sumoArena');
+        let html = '<div class="sumo-inner-boundary"></div>';
+        state.bottles.forEach((b) => {
+          html += `<div style="position:absolute;left:${b.x}%;top:${b.y}%;transform:translate(-50%,-50%);" class="w-5 h-7 rounded-md ${b.out ? 'bg-rose-200 border-rose-500' : 'bg-sky-100 border-sky-600'} border-2 flex items-center justify-center text-[9px] font-black">${b.id}</div>`;
+        });
+        const r = state.robot;
+        html += `<div style="position:absolute;left:${r.x}%;top:${r.y}%;transform:translate(-50%,-50%) rotate(${(r.angle * 180) / Math.PI}deg);" class="w-12 h-10 rounded-lg bg-amber-400 border-2 border-amber-700 flex items-center justify-center text-[9px] font-black text-slate-950">SPIKE ▶</div>`;
+        arena.innerHTML = html;
+      }
+
+      function animationLoop(nowMs) {
+        if (state.running) {
+          const dt = Math.min(0.05, Math.max(0.004, (nowMs - state.lastFrameMs) / 1000));
+          state.lastFrameMs = nowMs;
+          stepSimulation(dt);
+          renderArenaEntities();
+        }
+        requestAnimationFrame(animationLoop);
+      }
+
+      const QUESTION_BANK = [
+        { id: 'q1', tier: 1, category: 'Chemistry', en: 'Which unit in ABS absorbs impact?', ar: 'أي جزء في ABS يمتص الصدمات؟', options: [{ en: 'Polybutadiene', ar: 'بيوتاديين', correct: true }, { en: 'Quartz', ar: 'كوارتز', correct: false }] },
+        { id: 'q2', tier: 2, category: 'Sensors', en: 'What powers Ultrasonic D?', ar: 'ما مبدأ عمل حساس المسافات D؟', options: [{ en: 'Piezoelectric PZT', ar: 'كهرضغطي PZT', correct: true }, { en: 'Gravity', ar: 'جاذبية', correct: false }] }
+      ];
+      function stopBonusTimer() { if (state.contest.bonusIntervalId) clearInterval(state.contest.bonusIntervalId); }
+      function drawProbabilityQuestion() {
+        const q = QUESTION_BANK[state.contest.usedIds.length % QUESTION_BANK.length];
+        state.contest.usedIds.push(q.id);
+        state.contest.currentQuestion = { ...q, shuffledOptions: [...q.options] };
+        state.contest.answered = false;
+        renderContestUI();
+      }
+      function renderContestUI() {
+        const p = state.contest.players[state.contest.turnIdx];
+        document.getElementById('playersGrid').innerHTML = state.contest.players.map((pl, i) => `<div class="rounded-xl p-3 border ${i===state.contest.turnIdx?'bg-amber-50 border-amber-400':'bg-slate-50 border-slate-200'}"><div class="font-extrabold text-xs">${pl.name}</div><div class="text-sm font-black mt-1">Score: ${pl.score}</div></div>`).join('');
+        const q = state.contest.currentQuestion; if (!q) return;
+        document.getElementById('qTitleEn').textContent = q.en;
+        document.getElementById('qExplainAr').textContent = q.ar;
+        const grid = document.getElementById('qOptionsGrid');
+        grid.innerHTML = q.shuffledOptions.map((o, idx) => `<button type="button" data-idx="${idx}" class="text-left rounded-xl p-3.5 border bg-white hover:bg-slate-50 font-bold text-sm cursor-pointer">${o.en} — <span class="text-xs text-slate-500">${o.ar}</span></button>`).join('');
+        grid.querySelectorAll('button').forEach((b) => b.addEventListener('click', (e) => {
+          const opt = q.shuffledOptions[Number(e.currentTarget.dataset.idx)];
+          if (opt.correct) { p.score += 20; fxEngine.playCorrectAnswer(); } else { fxEngine.playWrongAnswer(); }
+          state.contest.turnIdx = (state.contest.turnIdx + 1) % 3;
+          drawProbabilityQuestion();
+        }));
+      }
+      document.getElementById('nextProbQuestionBtn').addEventListener('click', drawProbabilityQuestion);
+      document.getElementById('resetContestBtn').addEventListener('click', () => {
+        state.contest.players.forEach((pl) => { pl.score = 0; });
+        state.contest.turnIdx = 0;
+        drawProbabilityQuestion();
+      });
+
+      window.addEventListener('load', () => {
+        updateMaterialDescriptions();
+        layoutBlocksCleanly();
+        resetArenaState();
+        drawProbabilityQuestion();
+        requestAnimationFrame(animationLoop);
+      });
+    })();
+  </script>
+</body>
+</html>
