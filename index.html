@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>مختبر LEGO SPIKE Prime وكيمياء المواد — محاكاة ومسابقة</title>
 
-  <!-- Tailwind CSS & Inter/Cairo Fonts -->
+  <!-- Tailwind CSS & Inter Font -->
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -153,6 +153,7 @@
       .lg\:col-span-7 { grid-column: span 7 / span 7; }
     }
 
+    /* Typography & Base Theme */
     body {
       font-family: 'Inter', 'Cairo', 'Segoe UI', Tahoma, sans-serif;
       background-color: #f1f5f9;
@@ -161,14 +162,20 @@
       margin: 0;
     }
 
-    .ltr-block { direction: ltr; text-align: left; unicode-bidi: isolate; }
+    .ltr-block {
+      direction: ltr;
+      text-align: left;
+      unicode-bidi: isolate;
+    }
 
+    /* Subtle Dot Grid Workspace like LEGO SPIKE Prime */
     .spike-dot-canvas {
       background-color: #f8fafc;
       background-image: radial-gradient(#cbd5e1 1.35px, transparent 1.35px);
       background-size: 20px 20px;
     }
 
+    /* Authentic LEGO SPIKE Prime Word Blocks Styling */
     .spike-block {
       position: absolute;
       user-select: none;
@@ -183,81 +190,371 @@
       max-width: calc(100% - 20px);
     }
 
-    .spike-block:active { cursor: grabbing; z-index: 60 !important; }
+    .spike-block:active {
+      cursor: grabbing;
+      z-index: 60 !important;
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.28);
+    }
+
     .spike-block.active-exec {
       outline: 3.5px solid #facc15;
       outline-offset: 2px;
       box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.35), 0 8px 18px rgba(15, 23, 42, 0.25);
     }
 
-    .blk-events { background: linear-gradient(180deg, #ffca18 0%, #f59e0b 100%); border-color: #fde047; }
-    .blk-movement { background: linear-gradient(180deg, #f0129c 0%, #c90076 100%); border-color: #f9a8d4; }
-    .blk-control { background: linear-gradient(180deg, #ff9a1f 0%, #ea580c 100%); border-color: #fed7aa; }
-    .hat-block { border-top-left-radius: 22px; border-top-right-radius: 22px; padding-top: 12px; }
+    /* Block Category Colors (SPIKE Prime Palette) */
+    .blk-events {
+      background: linear-gradient(180deg, #ffca18 0%, #f59e0b 100%);
+      border-color: #fde047;
+    }
+    .blk-movement {
+      background: linear-gradient(180deg, #f0129c 0%, #c90076 100%);
+      border-color: #f9a8d4;
+    }
+    .blk-control {
+      background: linear-gradient(180deg, #ff9a1f 0%, #ea580c 100%);
+      border-color: #fed7aa;
+    }
+    .blk-sensors {
+      background: linear-gradient(180deg, #12b5f0 0%, #0284c7 100%);
+      border-color: #bae6fd;
+    }
 
-    .spike-c-block { position: absolute; user-select: none; touch-action: none; max-width: calc(100% - 20px); cursor: grab; }
-    .spike-c-block:active { cursor: grabbing; z-index: 60 !important; }
-    .spike-c-header { background: linear-gradient(180deg, #ff9a1f 0%, #f97316 100%); color: #ffffff; padding: 8px 13px; border-radius: 10px 10px 10px 0; border: 1.5px solid #fed7aa; }
-    .spike-c-body { border-left: 16px solid #f97316; padding: 8px 8px 8px 10px; background: rgba(255, 247, 237, 0.88); display: flex; flex-direction: column; gap: 10px; }
-    .spike-c-footer { background: linear-gradient(180deg, #f97316 0%, #ea580c 100%); color: #ffffff; height: 22px; border-radius: 0 10px 10px 10px; border: 1.5px solid #fed7aa; border-top: none; display: flex; align-items: center; justify-content: flex-end; padding: 0 12px; font-size: 12px; font-weight: 800; }
-    .spike-c-body .spike-block { position: relative !important; left: auto !important; top: auto !important; max-width: 100%; cursor: default; }
+    /* Hat Dome for Event Blocks */
+    .hat-block {
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      padding-top: 12px;
+    }
 
-    .blk-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 800; line-height: 1.35; }
-    .blk-ar-sub { direction: rtl; text-align: right; font-size: 10.5px; font-weight: 600; color: rgba(255, 255, 255, 0.95); background: rgba(15, 23, 42, 0.22); border-radius: 6px; padding: 2px 7px; margin-top: 5px; }
-    .blk-num-input { background: #ffffff; color: #0f172a; border: 1.5px solid rgba(15, 23, 42, 0.25); border-radius: 999px; padding: 2px 7px; font-weight: 900; font-size: 12px; width: 68px; text-align: center; }
-    .blk-dir-select { background: #ffffff; color: #0f172a; border: 1.5px solid rgba(15, 23, 42, 0.25); border-radius: 999px; padding: 2px 9px; font-weight: 800; font-size: 11px; cursor: pointer; }
-    .blk-pill-select { background: rgba(15, 23, 42, 0.28); color: #ffffff; border: 1.5px solid rgba(255, 255, 255, 0.45); border-radius: 999px; padding: 2px 8px; font-weight: 800; font-size: 11px; cursor: pointer; }
-    .blk-pill-select option, .blk-dir-select option { background: #ffffff; color: #0f172a; }
-    .sensor-pill { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; background: linear-gradient(180deg, #12b5f0 0%, #0284c7 100%); color: #ffffff; border: 1.5px solid #bae6fd; border-radius: 999px; padding: 2px 9px; font-size: 11px; font-weight: 800; }
-    .operator-pill { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 5px; background: linear-gradient(180deg, #59cb27 0%, #3da312 100%); color: #ffffff; border: 1.5px solid #bbf7d0; border-radius: 999px; padding: 3px 9px; font-size: 11px; font-weight: 800; }
+    /* Top Notch & Bottom Tab */
+    .has-notch::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: 22px;
+      width: 20px;
+      height: 6px;
+      background: #f8fafc;
+      border-bottom-left-radius: 5px;
+      border-bottom-right-radius: 5px;
+    }
 
-    .spike-play-btn { width: 58px; height: 58px; border-radius: 9999px; background: radial-gradient(circle at 32% 28%, #ffe047 0%, #facc15 58%, #eab308 100%); border: 3px solid #fef08a; box-shadow: 0 6px 0 #a16207, 0 12px 20px rgba(15, 23, 42, 0.28); display: flex; align-items: center; justify-content: center; cursor: pointer; }
-    .spike-stop-btn { width: 48px; height: 48px; border-radius: 9999px; background: radial-gradient(circle at 32% 28%, #f87171 0%, #ef4444 60%, #dc2626 100%); border: 3px solid #fecaca; box-shadow: 0 5px 0 #991b1b, 0 10px 18px rgba(15, 23, 42, 0.22); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .has-tab::after {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      left: 22px;
+      width: 20px;
+      height: 7px;
+      background: inherit;
+      border-bottom-left-radius: 5px;
+      border-bottom-right-radius: 5px;
+      z-index: 2;
+    }
 
-    .sumo-rect-mat { position: relative; width: 100%; aspect-ratio: 4 / 3; background: #ffffff; border: 10px solid #1e293b; border-radius: 14px; box-shadow: inset 0 0 0 3px #cbd5e1, 0 14px 28px rgba(15, 23, 42, 0.16); overflow: visible; }
-    .sumo-inner-boundary { position: absolute; inset: 0; border: 2px dashed rgba(100, 116, 139, 0.35); border-radius: 4px; pointer-events: none; }
+    /* C-Block Container (forever / if...then) */
+    .spike-c-block {
+      position: absolute;
+      user-select: none;
+      touch-action: none;
+      max-width: calc(100% - 20px);
+      cursor: grab;
+    }
+    .spike-c-block:active {
+      cursor: grabbing;
+      z-index: 60 !important;
+    }
+    .spike-c-header {
+      background: linear-gradient(180deg, #ff9a1f 0%, #f97316 100%);
+      color: #ffffff;
+      padding: 8px 13px;
+      border-radius: 10px 10px 10px 0;
+      border: 1.5px solid #fed7aa;
+      box-shadow: 0 3px 0 rgba(15, 23, 42, 0.16);
+    }
+    .spike-c-body {
+      border-left: 16px solid #f97316;
+      padding: 8px 8px 8px 10px;
+      background: rgba(255, 247, 237, 0.88);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .spike-c-footer {
+      background: linear-gradient(180deg, #f97316 0%, #ea580c 100%);
+      color: #ffffff;
+      height: 22px;
+      border-radius: 0 10px 10px 10px;
+      border: 1.5px solid #fed7aa;
+      border-top: none;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 0 12px;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 4px 0 rgba(15, 23, 42, 0.2);
+    }
 
-    .watermark-overlay { position: fixed; inset: 0; pointer-events: none; z-index: 9999; overflow: hidden; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(4, 1fr); align-items: center; justify-items: center; opacity: 0.065; }
-    .watermark-item { transform: rotate(-24deg); font-family: 'Cairo', 'Inter', sans-serif; font-weight: 900; font-size: clamp(1.1rem, 2.2vw, 1.85rem); color: #0f172a; white-space: nowrap; }
+    /* Inner nested blocks inside C-block */
+    .spike-c-body .spike-block {
+      position: relative !important;
+      left: auto !important;
+      top: auto !important;
+      max-width: 100%;
+      cursor: default;
+    }
 
+    /* Block Rows, Egyptian Arabic Sub-captions & Wide Clear Inputs */
+    .blk-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .blk-ar-sub {
+      direction: rtl;
+      text-align: right;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.95);
+      background: rgba(15, 23, 42, 0.22);
+      border-radius: 6px;
+      padding: 2px 7px;
+      margin-top: 5px;
+      line-height: 1.35;
+    }
+
+    .blk-num-input {
+      background: #ffffff;
+      color: #0f172a;
+      border: 1.5px solid rgba(15, 23, 42, 0.25);
+      border-radius: 999px;
+      padding: 2px 7px;
+      font-weight: 900;
+      font-size: 12px;
+      min-width: 66px;
+      width: 68px;
+      text-align: center;
+      outline: none;
+    }
+
+    .blk-num-input:focus {
+      border-color: #0284c7;
+      box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.25);
+    }
+
+    .blk-dir-select {
+      background: #ffffff;
+      color: #0f172a;
+      border: 1.5px solid rgba(15, 23, 42, 0.25);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-weight: 800;
+      font-size: 11px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .blk-pill-select {
+      background: rgba(15, 23, 42, 0.28);
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-weight: 800;
+      font-size: 11px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .blk-pill-select option,
+    .blk-dir-select option {
+      background: #ffffff;
+      color: #0f172a;
+    }
+
+    .sensor-pill {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      background: linear-gradient(180deg, #12b5f0 0%, #0284c7 100%);
+      color: #ffffff;
+      border: 1.5px solid #bae6fd;
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .operator-pill {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(180deg, #59cb27 0%, #3da312 100%);
+      color: #ffffff;
+      border: 1.5px solid #bbf7d0;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    /* Authentic LEGO SPIKE Prime Circular Play & Stop Buttons */
+    .spike-play-btn {
+      width: 58px;
+      height: 58px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 32% 28%, #ffe047 0%, #facc15 58%, #eab308 100%);
+      border: 3px solid #fef08a;
+      box-shadow: 0 6px 0 #a16207, 0 12px 20px rgba(15, 23, 42, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .spike-play-btn:hover {
+      transform: translateY(-2px);
+    }
+    .spike-play-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #a16207, 0 5px 10px rgba(15, 23, 42, 0.25);
+    }
+
+    .spike-stop-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 32% 28%, #f87171 0%, #ef4444 60%, #dc2626 100%);
+      border: 3px solid #fecaca;
+      box-shadow: 0 5px 0 #991b1b, 0 10px 18px rgba(15, 23, 42, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .spike-stop-btn:hover {
+      transform: translateY(-2px);
+    }
+    .spike-stop-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #991b1b;
+    }
+
+    /* Rectangular Sumo Mat Styling */
+    .sumo-rect-mat {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #ffffff;
+      border: 10px solid #1e293b;
+      border-radius: 14px;
+      box-shadow: inset 0 0 0 3px #cbd5e1, 0 14px 28px rgba(15, 23, 42, 0.16);
+      overflow: visible;
+      transition: transform 0.08s ease;
+    }
+
+    .sumo-inner-boundary {
+      position: absolute;
+      inset: 0;
+      border: 2px dashed rgba(100, 116, 139, 0.35);
+      border-radius: 4px;
+      pointer-events: none;
+    }
+
+    /* Subtle Diagonal Watermark Overlay */
+    .watermark-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(4, 1fr);
+      align-items: center;
+      justify-items: center;
+      opacity: 0.065;
+    }
+    .watermark-item {
+      transform: rotate(-24deg);
+      font-family: 'Cairo', 'Inter', sans-serif;
+      font-weight: 900;
+      font-size: clamp(1.1rem, 2.2vw, 1.85rem);
+      color: #0f172a;
+      white-space: nowrap;
+      letter-spacing: 0.5px;
+    }
+
+    /* Robot Break & Visual Haptic Shake Animations */
     @keyframes robotShake {
       0%, 100% { transform: translate(-50%, -50%) rotate(var(--deg, 0deg)); }
       25% { transform: translate(-53%, -48%) rotate(calc(var(--deg, 0deg) - 7deg)); }
       75% { transform: translate(-47%, -52%) rotate(calc(var(--deg, 0deg) + 7deg)); }
     }
-    .robot-cracked-anim { animation: robotShake 0.25s ease-in-out 3; }
+    .robot-cracked-anim {
+      animation: robotShake 0.25s ease-in-out 3;
+    }
 
     @keyframes hapticPulseShake {
       0%, 100% { transform: translate(0, 0); }
-      25% { transform: translate(-3px, 2px); }
-      75% { transform: translate(3px, -2px); }
+      20% { transform: translate(-3px, 2px); }
+      40% { transform: translate(3px, -2px); }
+      60% { transform: translate(-2px, -2px); }
+      80% { transform: translate(2px, 2px); }
     }
-    .haptic-pulse { animation: hapticPulseShake 0.22s ease-in-out 2; }
+    .haptic-pulse {
+      animation: hapticPulseShake 0.22s ease-in-out 2;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
   <!-- Watermark: مريم وفقي -->
   <div class="watermark-overlay" aria-hidden="true">
-    <span class="watermark-item">مريم وفقي</span><span class="watermark-item">مريم وفقي</span><span class="watermark-item">مريم وفقي</span>
-    <span class="watermark-item">مريم وفقي</span><span class="watermark-item">مريم وفقي</span><span class="watermark-item">مريم وفقي</span>
-    <span class="watermark-item">مريم وفقي</span><span class="watermark-item">مريم وفقي</span><span class="watermark-item">مريم وفقي</span>
-    <span class="watermark-item">مريم وفقي</span><span class="watermark-item">مريم وفقي</span><span class="watermark-item">مريم وفقي</span>
+    <span class="watermark-item">مريم وفقي</span>
+    <span class="watermark-item">مريم وفقي</span>
+    <span class="watermark-item">مريم وفقي</span>
+    <span class="watermark-item">مريم وفقي</span>
+    <span class="watermark-item">مريم وفقي</span>
+    <span class="watermark-item">مريم وفقي</span>
+    <span class="watermark-item">مريم وفقي</span>
+    <span class="watermark-item">مريم وفقي</span>
+    <span class="watermark-item">مريم وفقي</span>
+    <span class="watermark-item">مريم وفقي</span>
+    <span class="watermark-item">مريم وفقي</span>
+    <span class="watermark-item">مريم وفقي</span>
   </div>
 
   <!-- Top Navigation Header -->
   <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-40 shadow-md">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-amber-400 text-slate-950 font-black flex items-center justify-center shadow text-lg">SP</div>
+        <div class="w-10 h-10 rounded-xl bg-amber-400 text-slate-950 font-black flex items-center justify-center shadow text-lg">
+          SP
+        </div>
         <div>
-          <h1 class="text-base sm:text-lg font-extrabold leading-tight">LEGO Education SPIKE Prime &amp; Material Chemistry</h1>
-          <p class="text-xs text-slate-300">محاكاة البلوكات التفاعلية + تأثير المواد الكيميائية + مسابقة الـ 3 لاعبين</p>
+          <h1 class="text-base sm:text-lg font-extrabold leading-tight">
+            LEGO Education SPIKE Prime &amp; Material Chemistry
+          </h1>
+          <p class="text-xs text-slate-300">
+            محاكاة البلوكات التفاعلية + تأثير المواد الكيميائية + مسابقة الـ 3 لاعبين
+          </p>
         </div>
       </div>
 
+      <!-- Sound & Haptics Toggle + Mode Switcher Tabs -->
       <div class="flex flex-wrap items-center gap-2">
-        <button id="toggleFxBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-extrabold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/40 transition cursor-pointer">
+        <button id="toggleFxBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-extrabold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/40 transition cursor-pointer" title="تشغيل/كتم الصوت والاهتزاز">
           🔊 Sound &amp; Haptics: ON
           <span class="block text-[10px] font-normal text-emerald-200">الصوت والاهتزاز مفعّل</span>
         </button>
@@ -276,7 +573,7 @@
     </div>
   </header>
 
-  <!-- Toast Banner -->
+  <!-- Toast / Status Banner -->
   <div id="statusToast" class="hidden max-w-7xl w-full mx-auto px-3 sm:px-6 pt-3">
     <div id="statusToastInner" class="rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold flex items-center justify-between shadow border">
       <span id="statusToastText"></span>
@@ -284,31 +581,58 @@
     </div>
   </div>
 
-  <!-- VIEW 1: LAB -->
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: INTERACTIVE LAB (RECTANGULAR SUMO ARENA + DRAGGABLE BLOCKS + CHEMISTRY) -->
+  <!-- ===================================================================== -->
   <main id="labView" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+    <!-- Left/Main Column: Rectangular Sumo Arena + Chemistry Materials Selector -->
     <section class="lg:col-span-5 flex flex-col gap-4">
+
+      <!-- Rectangular Sumo Ring Card -->
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div>
-            <h2 class="text-sm sm:text-base font-extrabold text-slate-900 ltr-block">Rectangular Sumo Ring &amp; 5 Bottles</h2>
-            <p class="text-xs text-slate-500">الحلبة المستطيلة البيضاء — 5 زجاجات والروبوت مستمر في الحركة والدوران</p>
+            <h2 class="text-sm sm:text-base font-extrabold text-slate-900 ltr-block">
+              Rectangular Sumo Ring &amp; 5 Bottles
+            </h2>
+            <p class="text-xs text-slate-500">
+              الحلبة المستطيلة البيضاء — 5 زجاجات والروبوت مستمر في الحركة والدوران
+            </p>
           </div>
           <div class="flex items-center gap-2">
-            <span id="outCountBadge" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800">Out: 0 / 5</span>
+            <span id="outCountBadge" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800">
+              Out: 0 / 5
+            </span>
             <button id="resetArenaBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition cursor-pointer">
-              ↻ Reset Ring<span class="block text-[10px] font-normal">إعادة الحلبة</span>
+              ↻ Reset Ring
+              <span class="block text-[10px] font-normal">إعادة الحلبة</span>
             </button>
           </div>
         </div>
 
+        <!-- Rectangular Arena Container -->
         <div class="px-3 py-2 bg-slate-100 rounded-2xl border border-slate-200">
-          <div id="sumoArena" class="sumo-rect-mat"><div class="sumo-inner-boundary"></div></div>
+          <div id="sumoArena" class="sumo-rect-mat">
+            <div class="sumo-inner-boundary"></div>
+            <!-- Robot & Bottles rendered via JS -->
+          </div>
         </div>
 
+        <!-- Live Telemetry & Event Readout -->
         <div class="mt-3 grid grid-cols-3 gap-2 text-center bg-slate-50 border border-slate-200 rounded-xl p-2.5">
-          <div><div class="text-[11px] font-bold text-slate-500">Status / الحالة</div><div id="telemetryStatus" class="text-xs font-extrabold text-slate-900 mt-0.5">Ready / جاهز</div></div>
-          <div><div class="text-[11px] font-bold text-slate-500">Ultrasonic D / المسافة</div><div id="telemetryDist" class="text-xs font-extrabold text-sky-700 mt-0.5">-- cm</div></div>
-          <div><div class="text-[11px] font-bold text-slate-500">Color C/F / الانعكاس</div><div id="telemetryReflect" class="text-xs font-extrabold text-indigo-700 mt-0.5">85%</div></div>
+          <div>
+            <div class="text-[11px] font-bold text-slate-500 ltr-block">Status / الحالة</div>
+            <div id="telemetryStatus" class="text-xs font-extrabold text-slate-900 mt-0.5">Ready / جاهز</div>
+          </div>
+          <div>
+            <div class="text-[11px] font-bold text-slate-500 ltr-block">Ultrasonic D / المسافة</div>
+            <div id="telemetryDist" class="text-xs font-extrabold text-sky-700 mt-0.5">-- cm</div>
+          </div>
+          <div>
+            <div class="text-[11px] font-bold text-slate-500 ltr-block">Color C/F / الانعكاس</div>
+            <div id="telemetryReflect" class="text-xs font-extrabold text-indigo-700 mt-0.5">85%</div>
+          </div>
         </div>
 
         <div id="liveEventBox" class="mt-2.5 rounded-xl bg-amber-50 border border-amber-200 px-3 py-2 text-xs text-slate-800 font-semibold leading-relaxed">
@@ -316,6 +640,7 @@
           <div class="text-slate-700 mt-0.5">دوسي على زرار التشغيل الأصفر بتاع سبايك عشان الروبوت يتحرك ويقرب يزق الإزازة بره الحلبة.</div>
         </div>
 
+        <!-- Live Execution & Chemistry Log Feed -->
         <div class="mt-2.5 rounded-xl bg-slate-900 text-slate-100 border border-slate-700 p-2.5">
           <div class="flex items-center justify-between border-b border-slate-700 pb-1.5 mb-1.5">
             <span class="text-[11px] font-extrabold text-amber-400 ltr-block">📟 Live Execution &amp; Chemistry Log</span>
@@ -327,25 +652,29 @@
         </div>
       </div>
 
+      <!-- Chemistry Materials Control Card -->
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
         <div class="flex items-center justify-between border-b border-slate-200 pb-2">
           <div>
             <h3 class="text-sm font-extrabold text-slate-900 ltr-block">🧪 Chemistry Materials Lab</h3>
             <p class="text-[11px] text-slate-500">اختيار المواد الكيميائية لكل جزء ومشاهدة تأثيرها الفعلي</p>
           </div>
-          <button id="defaultMaterialsBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 cursor-pointer">↺ Default / الأصل</button>
+          <button id="defaultMaterialsBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 cursor-pointer">
+            ↺ Default / الأصل
+          </button>
         </div>
 
         <div class="space-y-2.5 text-xs">
           <div>
-            <label for="matWheels" class="block font-extrabold text-slate-800">1. Tires / العجلات</label>
+            <label for="matWheels" class="block font-extrabold text-slate-800">1. Tires / العجلات (Friction &amp; Grip)</label>
             <select id="matWheels" class="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-1.5 font-bold text-slate-900">
               <option value="tpe">TPE Elastomers (لدائن مرنة - الأصل)</option>
               <option value="hard_plastic">Hard Smooth Polymer (بلاستيك صلب أملس - بيتزحلق)</option>
               <option value="high_grip_rough">High-Grip Rough Rubber (مطاط عالي الاحتكاك)</option>
             </select>
-            <p id="descWheels" class="text-[11px] text-slate-600 mt-1"></p>
+            <p id="descWheels" class="text-[11px] text-slate-600 mt-1 leading-snug"></p>
           </div>
+
           <div>
             <label for="matBody" class="block font-extrabold text-slate-800">2. Chassis &amp; Gears / الهيكل والتروس</label>
             <select id="matBody" class="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-1.5 font-bold text-slate-900">
@@ -353,8 +682,9 @@
               <option value="brittle_ps">Brittle Unreinforced Polymer (بلاستيك هش - بيتكسر)</option>
               <option value="uv_aged">UV &amp; Heat-Degraded Polymer (متأثر بالحرارة والأشعة)</option>
             </select>
-            <p id="descBody" class="text-[11px] text-slate-600 mt-1"></p>
+            <p id="descBody" class="text-[11px] text-slate-600 mt-1 leading-snug"></p>
           </div>
+
           <div>
             <label for="matBattery" class="block font-extrabold text-slate-800">3. Hub Battery / البطارية</label>
             <select id="matBattery" class="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-1.5 font-bold text-slate-900">
@@ -362,38 +692,57 @@
               <option value="low_cell">Weak / Low-Charge Cell (بطارية ضعيفة)</option>
               <option value="alkaline_drop">High Internal Resistance Cell (مقاومة داخلية عالية)</option>
             </select>
-            <p id="descBattery" class="text-[11px] text-slate-600 mt-1"></p>
+            <p id="descBattery" class="text-[11px] text-slate-600 mt-1 leading-snug"></p>
           </div>
+
           <div>
             <label for="matSensors" class="block font-extrabold text-slate-800">4. Sensors &amp; Wiring / الحساسات والأسلاك</label>
             <select id="matSensors" class="mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-1.5 font-bold text-slate-900">
               <option value="pzt_si_cu">PZT + Doped Si + Cu Wiring (الأصل)</option>
               <option value="delayed">High-Latency Signal Wiring (تأخر إشارة الأسلاك)</option>
             </select>
-            <p id="descSensors" class="text-[11px] text-slate-600 mt-1"></p>
+            <p id="descSensors" class="text-[11px] text-slate-600 mt-1 leading-snug"></p>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- Right Column: Interactive SPIKE Prime Word Blocks Workspace -->
     <section class="lg:col-span-7 flex flex-col">
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex-1 flex flex-col">
+
+        <!-- Workspace Top Bar with Reset Blocks Button -->
         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-200">
           <div>
-            <h2 class="text-sm sm:text-base font-extrabold text-slate-900 ltr-block">SPIKE Prime Word Blocks Canvas (Free Drag &amp; Edit)</h2>
-            <p class="text-xs text-slate-500">اسحبي أي بلوك في أي اتجاه وغيّري القيم والاتجاهات بحرية</p>
+            <h2 class="text-sm sm:text-base font-extrabold text-slate-900 ltr-block">
+              SPIKE Prime Word Blocks Canvas (Free Drag &amp; Edit)
+            </h2>
+            <p class="text-xs text-slate-500">
+              اسحبي أي بلوك في أي اتجاه (فوق، تحت، يمين، شمال) وغيّري القيم والاتجاهات بحرية، أو دوسي Reset لإرجاعه
+            </p>
           </div>
-          <button id="resetBlocksBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 transition cursor-pointer">
-            🔄 Reset Blocks &amp; Values<span class="block text-[10px] font-semibold">إعادة ضبط البلوكات والقيم</span>
+
+          <button id="resetBlocksBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 shadow-xs transition cursor-pointer">
+            🔄 Reset Blocks &amp; Values
+            <span class="block text-[10px] font-semibold">إعادة ضبط البلوكات والقيم</span>
           </button>
         </div>
 
+        <!-- Draggable Blocks Canvas + Authentic SPIKE Play/Stop Controls -->
         <div class="relative flex-1 min-h-[680px] rounded-2xl border-2 border-slate-200 spike-dot-canvas overflow-auto">
-          <div id="blocksBoard" class="relative w-full min-w-[540px] h-[720px]"></div>
-          <div class="sticky bottom-4 float-right mr-4 mb-3 z-30 flex items-center gap-3 bg-white/85 px-3.5 py-2 rounded-full border border-slate-300 shadow-lg">
-            <button id="spikeStopBtn" type="button" class="spike-stop-btn" title="Stop Program"><span class="block w-3.5 h-3.5 rounded-[2px] bg-white"></span></button>
-            <button id="spikePlayBtn" type="button" class="spike-play-btn" title="Run Program">
-              <svg class="w-6 h-6 text-slate-950 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14Z" /></svg>
+          <div id="blocksBoard" class="relative w-full min-w-[540px] h-[720px]">
+            <!-- Blocks injected & positioned dynamically by JS -->
+          </div>
+
+          <!-- Authentic SPIKE Prime Bottom-Right Play & Stop Buttons -->
+          <div class="sticky bottom-4 float-right mr-4 mb-3 z-30 flex items-center gap-3 bg-white/85 backdrop-blur-xs px-3.5 py-2 rounded-full border border-slate-300 shadow-lg">
+            <button id="spikeStopBtn" type="button" class="spike-stop-btn" title="Stop Program / إيقاف الكود" aria-label="Stop Program">
+              <span class="block w-3.5 h-3.5 rounded-[2px] bg-white"></span>
+            </button>
+            <button id="spikePlayBtn" type="button" class="spike-play-btn" title="Run Program / تشغيل الكود" aria-label="Run Program">
+              <svg class="w-6 h-6 text-slate-950 ml-0.5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5.14v13.72a1 1 0 0 0 1.52.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14Z" />
+              </svg>
             </button>
           </div>
         </div>
@@ -401,164 +750,411 @@
     </section>
   </main>
 
-  <!-- VIEW 2: 3-PLAYER QUIZ -->
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: 3-PLAYER PROBABILITY & STREAK QUIZ CONTEST                    -->
+  <!-- ===================================================================== -->
   <section id="quizView" class="hidden flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-5 space-y-5">
+
+    <!-- 3-Player Scoreboard & Streak Multiplier Panel -->
     <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
       <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
         <div>
-          <h2 class="text-base sm:text-lg font-extrabold text-slate-900 ltr-block">3-Player Progressive &amp; Probability Contest (8 Questions Each)</h2>
-          <p class="text-xs text-slate-500">مسابقة بين 3 لاعبين — 8 أسئلة متدرجة الصعوبة لكل لاعب + بونص 25 ثانية</p>
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900 ltr-block">
+            3-Player Progressive &amp; Probability Contest (8 Questions Each)
+          </h2>
+          <p class="text-xs text-slate-500">
+            مسابقة بين 3 لاعبين — 8 أسئلة متدرجة الصعوبة لكل لاعب + بونص 25 ثانية + بونص العودة (+100 / -3)
+          </p>
         </div>
+
         <div class="flex flex-wrap items-center gap-2">
-          <span id="difficultyIndicatorBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-800 border border-indigo-200">Level: Stage 1</span>
-          <button id="resetContestBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 cursor-pointer">🔄 New Contest</button>
+          <span id="difficultyIndicatorBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-800 border border-indigo-200 ltr-block">
+            Level: Stage 1 (Warm-Up)
+          </span>
+          <button id="resetContestBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 cursor-pointer">
+            🔄 New Contest
+            <span class="block text-[10px] font-normal">مسابقة جديدة</span>
+          </button>
         </div>
       </div>
-      <div id="playersGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+
+      <!-- 3 Player Cards -->
+      <div id="playersGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <!-- Populated by JS -->
+      </div>
     </div>
 
+    <!-- Comeback Bonus Offer Banner (Triggers when current player is >=30% behind leader) -->
     <div id="comebackOfferBanner" class="hidden rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 text-white p-4 shadow-md">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <div class="text-xs sm:text-sm font-black">⚡ COMEBACK BONUS OPTION (30%+ Behind Leader) — 25s Timer!</div>
-          <p class="text-xs font-bold mt-0.5">فرصة العودة السريعة! (صح = +100 نقطة | غلط أو انتهاء الوقت = -3 نقاط)</p>
+          <div class="text-xs sm:text-sm font-black ltr-block">
+            ⚡ COMEBACK BONUS OPTION (30%+ Behind Leader) — 25s Timer!
+          </div>
+          <p class="text-xs font-bold mt-0.5 text-amber-50">
+            فرصة العودة السريعة! أنت متأخر بنسبة 30% أو أكثر: تحب تدخل سؤال بونص تريكي في 25 ثانية؟ (صح = +100 نقطة | غلط أو انتهاء الوقت = -3 نقاط)
+          </p>
         </div>
-        <button id="acceptComebackBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-950 text-amber-300 text-xs font-black cursor-pointer">🎯 العب سؤال البونص (+100 / -3)</button>
+        <button id="acceptComebackBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-950 hover:bg-slate-900 text-amber-300 text-xs font-black shadow cursor-pointer">
+          🎯 العب سؤال البونص (+100 / -3)
+        </button>
       </div>
     </div>
 
+    <!-- Active Question Card -->
     <div id="questionCardContainer" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
       <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-200">
         <div class="flex flex-wrap items-center gap-2">
-          <span id="qCategoryBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900">Hybrid</span>
-          <span id="qActivePlayerBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-sky-100 text-sky-900">دور: اللاعب 1 (1 / 8)</span>
-          <span id="bonusTimerBadge" class="hidden px-3 py-1 rounded-full text-xs font-black bg-rose-600 text-white">⏱ Bonus Timer: 25s</span>
+          <span id="qCategoryBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900 ltr-block">
+            Hybrid · Tricky
+          </span>
+          <span id="qActivePlayerBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-sky-100 text-sky-900">
+            دور: اللاعب 1 (1 / 8)
+          </span>
+          <span id="bonusTimerBadge" class="hidden px-3 py-1 rounded-full text-xs font-black bg-rose-600 text-white animate-pulse ltr-block">
+            ⏱ Bonus Timer: 25s
+          </span>
         </div>
-        <button id="nextProbQuestionBtn" type="button" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-900 text-white cursor-pointer">Next Question ➔</button>
+        <button id="nextProbQuestionBtn" type="button" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-900 hover:bg-slate-800 text-white transition cursor-pointer">
+          Next Question ➔
+          <span class="block text-[10px] font-normal text-slate-300">السؤال التالي</span>
+        </button>
       </div>
+
+      <!-- Question English + Egyptian Arabic Explanation (No Spoiler) -->
       <div class="mb-4">
-        <h3 id="qTitleEn" class="text-base sm:text-lg font-extrabold text-slate-900 ltr-block"></h3>
-        <p id="qExplainAr" class="text-xs sm:text-sm text-slate-600 mt-1.5"></p>
+        <h3 id="qTitleEn" class="text-base sm:text-lg font-extrabold text-slate-900 ltr-block leading-snug"></h3>
+        <p id="qExplainAr" class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed"></p>
       </div>
-      <div id="qOptionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+      <!-- Options Grid (English + Small Egyptian Arabic Meaning Only) -->
+      <div id="qOptionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Answer Feedback Box -->
       <div id="qFeedbackBox" class="hidden mt-4 rounded-xl p-3.5 text-xs sm:text-sm font-bold border"></div>
     </div>
 
-    <div id="contestWinnerPanel" class="hidden bg-slate-900 text-white rounded-2xl p-6 text-center">
+    <!-- Final Contest Podium / Winner Banner -->
+    <div id="contestWinnerPanel" class="hidden bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white rounded-2xl p-6 shadow-xl border border-amber-400/50 text-center">
       <div class="text-3xl mb-2">🏆👑🏆</div>
-      <p id="winnerHeadlineAr" class="text-base sm:text-xl font-black text-amber-300"></p>
-      <p id="winnerSubMessageAr" class="text-xs sm:text-sm text-slate-300 mt-1.5"></p>
+      <h3 class="text-lg sm:text-2xl font-black text-amber-300 ltr-block">CONTEST CHAMPION CROWNED!</h3>
+      <p id="winnerHeadlineAr" class="text-base sm:text-xl font-extrabold text-white mt-2"></p>
+      <p id="winnerSubMessageAr" class="text-xs sm:text-sm text-slate-300 mt-1.5 max-w-2xl mx-auto leading-relaxed"></p>
       <div id="finalStandingsList" class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-right"></div>
     </div>
   </section>
 
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT ENGINE: SOUND & HAPTICS + BLOCKS + ARENA + 3P CONTEST      -->
+  <!-- ===================================================================== -->
   <script>
     (function () {
       'use strict';
 
+      // -----------------------------------------------------------------------
+      // 0. WEB AUDIO SYNTHESIZER & HAPTIC VIBRATION ENGINE
+      // -----------------------------------------------------------------------
       const fxEngine = {
-        enabled: true, ctx: null, lastMotorTickMs: 0, lastSkidTickMs: 0,
+        enabled: true,
+        ctx: null,
+        lastMotorTickMs: 0,
+        lastSkidTickMs: 0,
+
         ensureCtx() {
           if (!this.enabled) return null;
           if (!this.ctx) {
             const AudioCtx = window.AudioContext || window.webkitAudioContext;
-            if (AudioCtx) this.ctx = new AudioCtx();
+            if (AudioCtx) {
+              this.ctx = new AudioCtx();
+            }
           }
-          if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
           return this.ctx;
         },
-        vibrate(pattern, targetEl = null) {
+
+        vibrate(pattern, visualTargetEl = null) {
           if (!this.enabled) return;
           if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
-            try { navigator.vibrate(pattern); } catch (_) {}
+            try {
+              navigator.vibrate(pattern);
+            } catch (_) {}
           }
-          const el = targetEl || document.getElementById('sumoArena');
-          if (el) { el.classList.remove('haptic-pulse'); void el.offsetWidth; el.classList.add('haptic-pulse'); }
+          // Subtle visual pulse fallback on desktop browsers without vibration motor
+          const target = visualTargetEl || document.getElementById('sumoArena');
+          if (target) {
+            target.classList.remove('haptic-pulse');
+            void target.offsetWidth;
+            target.classList.add('haptic-pulse');
+          }
         },
+
         playTone({ freq = 440, endFreq = null, type = 'sine', duration = 0.14, gain = 0.14, delay = 0 }) {
-          const ctx = this.ensureCtx(); if (!ctx) return;
+          const ctx = this.ensureCtx();
+          if (!ctx) return;
+
           const now = ctx.currentTime + delay;
-          const osc = ctx.createOscillator(), amp = ctx.createGain();
-          osc.type = type; osc.frequency.setValueAtTime(freq, now);
-          if (endFreq !== null) osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), now + duration);
+          const osc = ctx.createOscillator();
+          const amp = ctx.createGain();
+
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          if (endFreq !== null) {
+            osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), now + duration);
+          }
+
           amp.gain.setValueAtTime(0.0001, now);
           amp.gain.exponentialRampToValueAtTime(gain, now + 0.015);
           amp.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-          osc.connect(amp); amp.connect(ctx.destination);
-          osc.start(now); osc.stop(now + duration + 0.02);
+
+          osc.connect(amp);
+          amp.connect(ctx.destination);
+
+          osc.start(now);
+          osc.stop(now + duration + 0.02);
         },
+
         playMotorHum(speedPct, isSkidding) {
           const nowMs = performance.now();
-          if (isSkidding && nowMs - this.lastSkidTickMs > 240) {
-            this.lastSkidTickMs = nowMs;
-            this.playTone({ freq: 780, endFreq: 1120, type: 'sawtooth', duration: 0.11, gain: 0.045 });
-            this.vibrate([18, 25, 18]);
+          if (isSkidding) {
+            if (nowMs - this.lastSkidTickMs > 240) {
+              this.lastSkidTickMs = nowMs;
+              this.playTone({ freq: 780, endFreq: 1120, type: 'sawtooth', duration: 0.11, gain: 0.045 });
+              this.vibrate([18, 25, 18]);
+            }
           } else if (nowMs - this.lastMotorTickMs > 320) {
             this.lastMotorTickMs = nowMs;
-            const f = 95 + (speedPct / 100) * 110;
-            this.playTone({ freq: f, endFreq: f * 1.08, type: 'triangle', duration: 0.13, gain: 0.032 });
+            const baseFreq = 95 + (speedPct / 100) * 110;
+            this.playTone({ freq: baseFreq, endFreq: baseFreq * 1.08, type: 'triangle', duration: 0.13, gain: 0.032 });
           }
         },
-        playStartProgram() { this.playTone({ freq: 523.25, duration: 0.1, gain: 0.14 }); this.playTone({ freq: 783.99, duration: 0.16, gain: 0.16, delay: 0.14 }); this.vibrate([35, 30, 50]); },
-        playBottleHit() { this.playTone({ freq: 240, endFreq: 95, type: 'square', duration: 0.12, gain: 0.16 }); this.vibrate(45); },
-        playBottleOut() { this.playTone({ freq: 587.33, duration: 0.11, gain: 0.15 }); this.playTone({ freq: 880, duration: 0.2, gain: 0.17, delay: 0.1 }); this.vibrate([40, 40, 70]); },
-        playBreakShatter() { this.playTone({ freq: 190, endFreq: 42, type: 'sawtooth', duration: 0.32, gain: 0.22 }); this.vibrate([120, 40, 160]); },
-        playFellOff() { this.playTone({ freq: 440, endFreq: 110, type: 'sawtooth', duration: 0.42, gain: 0.18 }); this.vibrate([90, 50, 110]); },
-        playBlockSnap() { this.playTone({ freq: 620, endFreq: 760, duration: 0.055, gain: 0.07 }); this.vibrate(15); },
-        playTimerTick(urgent = false) { this.playTone({ freq: urgent ? 980 : 720, duration: 0.06, gain: urgent ? 0.12 : 0.055 }); },
-        playTimerEnd() { this.playTone({ freq: 261.63, duration: 0.34, type: 'sawtooth', gain: 0.2 }); this.vibrate([140, 60, 220], document.getElementById('questionCardContainer')); },
-        playCorrectAnswer() { this.playTone({ freq: 523.25, duration: 0.1, gain: 0.16 }); this.playTone({ freq: 1046.5, duration: 0.22, gain: 0.18, delay: 0.14 }); },
-        playWrongAnswer() { this.playTone({ freq: 230, endFreq: 145, type: 'sawtooth', duration: 0.26, gain: 0.16 }); },
-        playChampionFanfare() { [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => this.playTone({ freq: n, duration: 0.2, delay: i * 0.12 })); }
+
+        playStartProgram() {
+          this.playTone({ freq: 523.25, duration: 0.1, type: 'triangle', gain: 0.14, delay: 0 });
+          this.playTone({ freq: 659.25, duration: 0.1, type: 'triangle', gain: 0.14, delay: 0.09 });
+          this.playTone({ freq: 783.99, duration: 0.16, type: 'triangle', gain: 0.16, delay: 0.18 });
+          this.vibrate([35, 30, 50]);
+        },
+
+        playBottleHit() {
+          this.playTone({ freq: 240, endFreq: 95, type: 'square', duration: 0.12, gain: 0.16 });
+          this.playTone({ freq: 1150, endFreq: 860, type: 'sine', duration: 0.09, gain: 0.09, delay: 0.02 });
+          this.vibrate(45);
+        },
+
+        playBottleOut() {
+          this.playTone({ freq: 587.33, duration: 0.11, type: 'sine', gain: 0.15, delay: 0 });
+          this.playTone({ freq: 880, duration: 0.2, type: 'sine', gain: 0.17, delay: 0.1 });
+          this.vibrate([40, 40, 70]);
+        },
+
+        playBreakShatter() {
+          this.playTone({ freq: 190, endFreq: 42, type: 'sawtooth', duration: 0.32, gain: 0.22, delay: 0 });
+          this.playTone({ freq: 920, endFreq: 210, type: 'square', duration: 0.2, gain: 0.14, delay: 0.04 });
+          this.vibrate([120, 40, 160]);
+        },
+
+        playFellOff() {
+          this.playTone({ freq: 440, endFreq: 110, type: 'sawtooth', duration: 0.42, gain: 0.18 });
+          this.vibrate([90, 50, 110]);
+        },
+
+        playBlockSnap() {
+          this.playTone({ freq: 620, endFreq: 760, type: 'sine', duration: 0.055, gain: 0.07 });
+          this.vibrate(15);
+        },
+
+        playTimerTick(urgent = false) {
+          this.playTone({
+            freq: urgent ? 980 : 720,
+            duration: 0.06,
+            type: 'sine',
+            gain: urgent ? 0.12 : 0.055
+          });
+          if (urgent) {
+            this.vibrate(25, document.getElementById('questionCardContainer'));
+          }
+        },
+
+        playTimerEnd() {
+          this.playTone({ freq: 440, duration: 0.14, type: 'sawtooth', gain: 0.18, delay: 0 });
+          this.playTone({ freq: 349.23, duration: 0.14, type: 'sawtooth', gain: 0.18, delay: 0.15 });
+          this.playTone({ freq: 261.63, duration: 0.34, type: 'sawtooth', gain: 0.2, delay: 0.3 });
+          this.vibrate([140, 60, 140, 60, 220], document.getElementById('questionCardContainer'));
+        },
+
+        playCorrectAnswer() {
+          this.playTone({ freq: 523.25, duration: 0.1, type: 'triangle', gain: 0.16, delay: 0 });
+          this.playTone({ freq: 659.25, duration: 0.1, type: 'triangle', gain: 0.16, delay: 0.08 });
+          this.playTone({ freq: 1046.5, duration: 0.22, type: 'triangle', gain: 0.18, delay: 0.16 });
+          this.vibrate([40, 35, 65], document.getElementById('questionCardContainer'));
+        },
+
+        playWrongAnswer() {
+          this.playTone({ freq: 230, endFreq: 145, type: 'sawtooth', duration: 0.26, gain: 0.16 });
+          this.vibrate([100, 50, 100], document.getElementById('questionCardContainer'));
+        },
+
+        playChampionFanfare() {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((n, idx) => {
+            this.playTone({
+              freq: n,
+              duration: idx === 3 ? 0.42 : 0.14,
+              type: 'triangle',
+              gain: 0.18,
+              delay: idx * 0.12
+            });
+          });
+          this.vibrate([80, 40, 80, 40, 180], document.getElementById('contestWinnerPanel'));
+        }
       };
 
       const toggleFxBtn = document.getElementById('toggleFxBtn');
       toggleFxBtn.addEventListener('click', () => {
         fxEngine.enabled = !fxEngine.enabled;
-        toggleFxBtn.textContent = fxEngine.enabled ? '🔊 Sound & Haptics: ON' : '🔇 Sound & Haptics: OFF';
+        if (fxEngine.enabled) {
+          fxEngine.ensureCtx();
+          fxEngine.playBlockSnap();
+          toggleFxBtn.className = 'px-3 py-2 rounded-xl text-xs font-extrabold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/40 transition cursor-pointer';
+          toggleFxBtn.innerHTML = '🔊 Sound &amp; Haptics: ON<span class="block text-[10px] font-normal text-emerald-200">الصوت والاهتزاز مفعّل</span>';
+        } else {
+          toggleFxBtn.className = 'px-3 py-2 rounded-xl text-xs font-extrabold bg-slate-800 hover:bg-slate-700 text-slate-400 border border-slate-700 transition cursor-pointer';
+          toggleFxBtn.innerHTML = '🔇 Sound &amp; Haptics: OFF<span class="block text-[10px] font-normal text-slate-500">الصوت والاهتزاز مكتوم</span>';
+        }
       });
 
+      // -----------------------------------------------------------------------
+      // 1. DEFAULT VALUES & CHEMISTRY MATERIALS DEFINITIONS
+      // -----------------------------------------------------------------------
       const DEFAULT_CODE = {
-        motors: 'B+A', initSpeed: 60, initDir: 'turn_right', initSec: 2,
-        patrolSpeed: 40, patrolDir: 'forward', reflectThreshold: 50,
-        revSpeed: 65, revDir: 'backward', revRot: 1, turnSpeed: 15, turnDir: 'turn_left', turnRot: 3,
-        distThreshold: 30, attackSpeed: 80, attackDir: 'forward', stopThisStack: true
+        motors: 'B+A',
+        initSpeed: 60,
+        initDir: 'turn_right',
+        initSec: 2,
+        patrolSpeed: 40,
+        patrolDir: 'forward',
+        reflectThreshold: 50,
+        revSpeed: 65,
+        revDir: 'backward',
+        revRot: 1,
+        turnSpeed: 15,
+        turnDir: 'turn_left',
+        turnRot: 3,
+        distThreshold: 30,
+        attackSpeed: 80,
+        attackDir: 'forward',
+        stopThisStack: true
       };
 
       const MATERIALS = {
         wheels: {
-          tpe: { grip: 1.0, slipResist: 1.0, en: 'TPE elastomers grip cleanly.', ar: 'اللدائن المرنة (TPE) بتدي تماسك حلو.' },
-          hard_plastic: { grip: 0.42, slipResist: 0.2, en: 'Smooth hard plastic skids.', ar: 'البلاستيك الأملس الصلب بيزحلق!' },
-          high_grip_rough: { grip: 1.28, slipResist: 1.22, en: 'High-friction elastomer.', ar: 'مطاط عالي الاحتكاك.' }
+          tpe: {
+            grip: 1.0,
+            slipResist: 1.0,
+            en: 'TPE elastomers grip the white board cleanly without skidding when pushing bottles.',
+            ar: 'اللدائن المرنة (TPE) بتدي تماسك حلو مع اللوح الأبيض من غير زحلقة وهو بيزق الإزازة.'
+          },
+          hard_plastic: {
+            grip: 0.42,
+            slipResist: 0.2,
+            en: 'Smooth hard plastic skids uncontrollably and slides right off the board edge!',
+            ar: 'البلاستيك الأملس الصلب بيزحلق ومش بيقدر يفرمل أو يرجع عند الحافة فبيقع بره الحلبة!'
+          },
+          high_grip_rough: {
+            grip: 1.28,
+            slipResist: 1.22,
+            en: 'High-friction elastomer delivers strong push force across the board.',
+            ar: 'المطاط عالي الاحتكاك بيدي قوة زق عالية جدًا وثبات قوي على اللوح.'
+          }
         },
         body: {
-          abs: { durability: 1.0, en: 'ABS impact toughness.', ar: 'بوليمر ABS متين للصدمات.' },
-          brittle_ps: { durability: 0.35, en: 'Brittle polymer shatters.', ar: 'البلاستيك الهش بيتكسر!' },
-          uv_aged: { durability: 0.62, en: 'UV-degraded polymer weakens.', ar: 'متأثر بالحرارة والأشعة (UV).' }
+          abs: {
+            durability: 1.0,
+            en: 'ABS copolymer combines butadiene impact toughness with rigid structure on bottle impact.',
+            ar: 'بوليمر ABS بيجمع بين متانة البيوتاديين للصدمات وصلابة الهيكل وقت الخبط في الإزازة.'
+          },
+          brittle_ps: {
+            durability: 0.35,
+            en: 'Brittle unreinforced plastic shatters the Hub on impact and stops completely!',
+            ar: 'البلاستيك الهش بيكسر الهيكل والـ Hub تمامًا أول ما يخبط في الإزازة والروبوت بيقف نهائيًا!'
+          },
+          uv_aged: {
+            durability: 0.62,
+            en: 'UV & heat-degraded polymer has brittle chains: gears slip, speed drops 35%, and hard impacts crack it!',
+            ar: 'البلاستيك المتأثر بالحرارة والأشعة (UV) سلاسله ضعفت: التروس بتفوّت وعزمه بيقل 35% وبيتشقق مع الخبطة القوية!'
+          }
         },
         battery: {
-          lipo: { power: 1.0, en: 'Li-Po steady power.', ar: 'بطارية Li-Po قوية.' },
-          low_cell: { power: 0.56, en: 'Low battery charge.', ar: 'بطارية ضعيفة.' },
-          alkaline_drop: { power: 0.72, en: 'Higher internal resistance.', ar: 'مقاومة داخلية أعلى.' }
+          lipo: {
+            power: 1.0,
+            en: 'Li-Po battery supplies steady high-current redox power to motors and hub.',
+            ar: 'بطارية الليثيوم بوليمر (Li-Po) بتدي تيار ثابت وقوي للمواتير والـ Hub.'
+          },
+          low_cell: {
+            power: 0.56,
+            en: 'Low battery charge reduces motor speed and pushing torque.',
+            ar: 'البطارية الضعيفة أو شحنها القليل بتقلل سرعة المواتير وقوة الزق.'
+          },
+          alkaline_drop: {
+            power: 0.72,
+            en: 'Higher internal resistance lowers sustained power during heavy pushes.',
+            ar: 'المقاومة الداخلية الأعلى بتقلل القوة المستمرة وقت الدفع.'
+          }
         },
         sensors: {
-          pzt_si_cu: { latency: 0.0, en: 'Prompt PZT/Si response.', ar: 'استجابة سريعة ودقيقة.' },
-          delayed: { latency: 0.35, en: 'Signal delay.', ar: 'تأخر في إشارة الأسلاك.' }
+          pzt_si_cu: {
+            latency: 0.0,
+            en: 'PZT ultrasonic waves, Si color optics, and Cu wiring respond promptly.',
+            ar: 'موجات PZT الفوق صوتية وحساسات السيليكون وأسلاك النحاس بيستجيبوا بسرعة ودقة.'
+          },
+          delayed: {
+            latency: 0.35,
+            en: 'Signal delay causes slightly late reaction near edges or bottles.',
+            ar: 'تأخر الإشارة بيخلي رد فعل الروبوت متأخر شوية عند الحافة أو الإزازة.'
+          }
         }
       };
 
+      // -----------------------------------------------------------------------
+      // 2. APPLICATION STATE
+      // -----------------------------------------------------------------------
       const state = {
         code: { ...DEFAULT_CODE },
-        materials: { wheels: 'tpe', body: 'abs', battery: 'lipo', sensors: 'pzt_si_cu' },
+        materials: {
+          wheels: 'tpe',
+          body: 'abs',
+          battery: 'lipo',
+          sensors: 'pzt_si_cu'
+        },
         blockPositions: {},
-        running: false, simTime: 0, lastFrameMs: 0,
-        robot: { x: 22, y: 50, angle: 0.1, phase: 'init_turn', phaseTimer: 0, stepIdx: 0, cracked: false, heatDamaged: false, crackHits: 0, skidding: false, fellOffRing: false, skidSpin: 0, attackCooldown: 0 },
+        running: false,
+        simTime: 0,
+        lastFrameMs: 0,
+        robot: {
+          x: 22,
+          y: 50,
+          angle: 0.1,
+          phase: 'init_turn',
+          phaseTimer: 0,
+          stepIdx: 0,
+          cracked: false,
+          heatDamaged: false,
+          crackHits: 0,
+          skidding: false,
+          fellOffRing: false,
+          skidSpin: 0,
+          attackCooldown: 0
+        },
         bottles: [
-          { id: 1, x: 52, y: 26, vx: 0, vy: 0, out: false, label: 'Bottle 1', lastHitSoundMs: 0 },
-          { id: 2, x: 75, y: 32, vx: 0, vy: 0, out: false, label: 'Bottle 2', lastHitSoundMs: 0 },
-          { id: 3, x: 58, y: 50, vx: 0, vy: 0, out: false, label: 'Bottle 3', lastHitSoundMs: 0 },
-          { id: 4, x: 76, y: 70, vx: 0, vy: 0, out: false, label: 'Bottle 4', lastHitSoundMs: 0 },
-          { id: 5, x: 46, y: 74, vx: 0, vy: 0, out: false, label: 'Bottle 5', lastHitSoundMs: 0 }
+          { id: 1, x: 52, y: 28, vx: 0, vy: 0, out: false, label: 'B1', lastHitSoundMs: 0 },
+          { id: 2, x: 74, y: 34, vx: 0, vy: 0, out: false, label: 'B2', lastHitSoundMs: 0 },
+          { id: 3, x: 58, y: 52, vx: 0, vy: 0, out: false, label: 'B3', lastHitSoundMs: 0 },
+          { id: 4, x: 76, y: 68, vx: 0, vy: 0, out: false, label: 'B4', lastHitSoundMs: 0 },
+          { id: 5, x: 46, y: 74, vx: 0, vy: 0, out: false, label: 'B5', lastHitSoundMs: 0 }
         ],
         contest: {
           maxQuestionsPerPlayer: 8,
@@ -567,133 +1163,467 @@
             { name: 'Player 2 / لاعب 2', score: 0, streak: 0, wrongStreak: 0, answeredCount: 0 },
             { name: 'Player 3 / لاعب 3', score: 0, streak: 0, wrongStreak: 0, answeredCount: 0 }
           ],
-          turnIdx: 0, currentQuestion: null, answered: false, usedIds: [], bonusMode: null, bonusTimerLeft: 0, bonusIntervalId: null, finished: false
+          turnIdx: 0,
+          currentQuestion: null,
+          answered: false,
+          usedIds: [],
+          bonusMode: null,
+          bonusTimerLeft: 0,
+          bonusIntervalId: null,
+          finished: false
         }
       };
 
+      // -----------------------------------------------------------------------
+      // 3. TOAST / STATUS HELPER
+      // -----------------------------------------------------------------------
       function showToast(msg, tone = 'info') {
-        const box = document.getElementById('statusToast'), inner = document.getElementById('statusToastInner');
-        document.getElementById('statusToastText').textContent = msg;
-        inner.className = 'rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold flex items-center justify-between shadow border ' +
-          (tone === 'success' ? 'bg-emerald-50 text-emerald-900 border-emerald-200' : tone === 'warn' ? 'bg-amber-50 text-amber-950 border-amber-300' : 'bg-sky-50 text-sky-900 border-sky-200');
+        const box = document.getElementById('statusToast');
+        const inner = document.getElementById('statusToastInner');
+        const text = document.getElementById('statusToastText');
+        text.textContent = msg;
+        inner.className = 'rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold flex items-center justify-between shadow border ';
+        if (tone === 'success') {
+          inner.className += 'bg-emerald-50 text-emerald-900 border-emerald-200';
+        } else if (tone === 'warn') {
+          inner.className += 'bg-amber-50 text-amber-950 border-amber-300';
+        } else {
+          inner.className += 'bg-sky-50 text-sky-950 border-sky-200';
+        }
         box.classList.remove('hidden');
       }
-      document.getElementById('closeToastBtn').addEventListener('click', () => document.getElementById('statusToast').classList.add('hidden'));
 
-      const labView = document.getElementById('labView'), quizView = document.getElementById('quizView');
-      document.getElementById('tabLabBtn').addEventListener('click', () => {
-        labView.classList.remove('hidden'); quizView.classList.add('hidden');
-        renderArenaEntities(); layoutBlocksCleanly();
-      });
-      document.getElementById('tabQuizBtn').addEventListener('click', () => {
-        state.running = false; quizView.classList.remove('hidden'); labView.classList.add('hidden');
-        if (!state.contest.currentQuestion) drawProbabilityQuestion();
-        renderContestUI();
+      document.getElementById('closeToastBtn').addEventListener('click', () => {
+        document.getElementById('statusToast').classList.add('hidden');
       });
 
+      // -----------------------------------------------------------------------
+      // 4. TAB SWITCHING (LAB vs 3-PLAYER QUIZ)
+      // -----------------------------------------------------------------------
+      const labView = document.getElementById('labView');
+      const quizView = document.getElementById('quizView');
+      const tabLabBtn = document.getElementById('tabLabBtn');
+      const tabQuizBtn = document.getElementById('tabQuizBtn');
+
+      function switchTab(tab) {
+        fxEngine.playBlockSnap();
+        if (tab === 'lab') {
+          stopBonusTimer();
+          labView.classList.remove('hidden');
+          quizView.classList.add('hidden');
+          tabLabBtn.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-amber-400 text-slate-950 transition cursor-pointer';
+          tabQuizBtn.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-200 hover:bg-slate-700 transition cursor-pointer';
+          renderArenaEntities();
+          layoutBlocksCleanly();
+        } else {
+          state.running = false;
+          quizView.classList.remove('hidden');
+          labView.classList.add('hidden');
+          tabQuizBtn.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-amber-400 text-slate-950 transition cursor-pointer';
+          tabLabBtn.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-200 hover:bg-slate-700 transition cursor-pointer';
+          if (!state.contest.currentQuestion) {
+            drawProbabilityQuestion();
+          }
+          renderContestUI();
+        }
+      }
+
+      tabLabBtn.addEventListener('click', () => switchTab('lab'));
+      tabQuizBtn.addEventListener('click', () => switchTab('quiz'));
+
+      // -----------------------------------------------------------------------
+      // 5. SPIKE PRIME WORD BLOCKS (FULL DIRECTION ACCESS + WIDE INPUTS + DRAG)
+      // -----------------------------------------------------------------------
       const blocksBoard = document.getElementById('blocksBoard');
+
       function dirSelectHtml(param, currentVal) {
-        return `<select data-param="${param}" class="blk-dir-select">
-          <option value="forward" ${currentVal === 'forward' ? 'selected' : ''}>Move Forward ↑</option>
-          <option value="backward" ${currentVal === 'backward' ? 'selected' : ''}>Move Backward ↓</option>
-          <option value="turn_right" ${currentVal === 'turn_right' ? 'selected' : ''}>Turn Right ↻</option>
-          <option value="turn_left" ${currentVal === 'turn_left' ? 'selected' : ''}>Turn Left ↺</option>
-        </select>`;
+        return `
+          <select data-param="${param}" class="blk-dir-select" aria-label="${param}">
+            <option value="forward" ${currentVal === 'forward' ? 'selected' : ''}>Move Forward ↑</option>
+            <option value="backward" ${currentVal === 'backward' ? 'selected' : ''}>Move Backward ↓</option>
+            <option value="turn_right" ${currentVal === 'turn_right' ? 'selected' : ''}>Turn Right ↻ right: 100</option>
+            <option value="turn_left" ${currentVal === 'turn_left' ? 'selected' : ''}>Turn Left ↺ left: -100</option>
+          </select>
+        `;
+      }
+
+      function dirArabicLabel(val) {
+        if (val === 'forward') return 'تحرك للأمام ↑';
+        if (val === 'backward') return 'تحرك للخلف ↓';
+        if (val === 'turn_right') return 'لف يمين ↻ right: 100';
+        return 'لف شمال ↺ left: -100';
       }
 
       function buildBlocksMarkup() {
         const c = state.code;
         blocksBoard.innerHTML = `
-          <div id="blk_start" class="spike-block blk-events hat-block has-tab" style="left:16px;top:14px;"><div class="blk-row"><span>▶ when program starts</span></div><div class="blk-ar-sub">لما البرنامج يبدأ</div></div>
-          <div id="blk_motors" class="spike-block blk-movement has-tab" style="left:16px;top:82px;"><div class="blk-row"><span>set movement motors to</span><select data-param="motors" class="blk-pill-select"><option value="B+A" ${c.motors==='B+A'?'selected':''}>B+A</option><option value="A+B" ${c.motors==='A+B'?'selected':''}>A+B</option></select></div></div>
-          <div id="blk_init_speed" class="spike-block blk-movement has-tab" style="left:16px;top:148px;"><div class="blk-row"><span>set movement speed to</span><input data-param="initSpeed" type="number" value="${c.initSpeed}" class="blk-num-input" /><span>%</span></div></div>
-          <div id="blk_init_move" class="spike-block blk-movement has-tab" style="left:16px;top:214px;"><div class="blk-row"><span>move</span>${dirSelectHtml('initDir', c.initDir)}<span>for</span><input data-param="initSec" type="number" step="0.5" value="${c.initSec}" class="blk-num-input" /><span>sec</span></div></div>
-          <div id="blk_forever_main" class="spike-c-block" style="left:16px;top:286px;width:495px;">
-            <div class="spike-c-header"><div class="blk-row"><span>forever</span></div></div>
+          <!-- BLOCK 1: when program starts -->
+          <div id="blk_start" data-stack="1" class="spike-block blk-events hat-block has-tab" style="left: 16px; top: 14px;">
+            <div class="blk-row">
+              <span>▶ when program starts</span>
+            </div>
+            <div class="blk-ar-sub">لما البرنامج يبدأ يشتغل</div>
+          </div>
+
+          <!-- BLOCK 2: set movement motors to -->
+          <div id="blk_motors" data-stack="1" class="spike-block blk-movement has-notch has-tab" style="left: 16px; top: 82px;">
+            <div class="blk-row">
+              <span>set movement motors to</span>
+              <select data-param="motors" class="blk-pill-select">
+                <option value="B+A" ${c.motors === 'B+A' ? 'selected' : ''}>B+A ▾</option>
+                <option value="A+B" ${c.motors === 'A+B' ? 'selected' : ''}>A+B ▾</option>
+                <option value="C+D" ${c.motors === 'C+D' ? 'selected' : ''}>C+D ▾</option>
+              </select>
+            </div>
+            <div class="blk-ar-sub">تحديد مواتير العجلتين على المدخل ${c.motors}</div>
+          </div>
+
+          <!-- BLOCK 3: set movement speed to -->
+          <div id="blk_init_speed" data-stack="1" class="spike-block blk-movement has-notch has-tab" style="left: 16px; top: 148px;">
+            <div class="blk-row">
+              <span>set movement speed to</span>
+              <input data-param="initSpeed" type="number" min="10" max="100" step="5" value="${c.initSpeed}" class="blk-num-input" />
+              <span>%</span>
+            </div>
+            <div class="blk-ar-sub">ضبط سرعة البداية على ${c.initSpeed}%</div>
+          </div>
+
+          <!-- BLOCK 4: move [direction] for [sec] seconds -->
+          <div id="blk_init_move" data-stack="1" class="spike-block blk-movement has-notch has-tab" style="left: 16px; top: 214px;">
+            <div class="blk-row">
+              <span>move</span>
+              ${dirSelectHtml('initDir', c.initDir)}
+              <span>for</span>
+              <input data-param="initSec" type="number" min="0.5" max="5" step="0.5" value="${c.initSec}" class="blk-num-input" />
+              <span class="blk-pill-select">seconds</span>
+            </div>
+            <div class="blk-ar-sub">${dirArabicLabel(c.initDir)} لمدة ${c.initSec} ثانية</div>
+          </div>
+
+          <!-- C-BLOCK 5: forever patrol + edge avoidance -->
+          <div id="blk_forever_main" data-stack="1" class="spike-c-block" style="left: 16px; top: 286px; width: 495px;">
+            <div class="spike-c-header">
+              <div class="blk-row"><span>forever</span></div>
+              <div class="blk-ar-sub">حلقة مستمرة طول الوقت</div>
+            </div>
             <div class="spike-c-body">
-              <div id="blk_patrol_inner" class="spike-block blk-movement"><div class="blk-row"><span>speed</span><input data-param="patrolSpeed" type="number" value="${c.patrolSpeed}" class="blk-num-input" /><span>%</span>${dirSelectHtml('patrolDir', c.patrolDir)}</div></div>
-              <div id="blk_edge_rev_inner" class="spike-block blk-movement"><div class="blk-row"><span>edge rev</span><input data-param="revSpeed" type="number" value="${c.revSpeed}" class="blk-num-input" /><span>%</span><input data-param="revRot" type="number" value="${c.revRot}" class="blk-num-input" /><span>rot</span></div></div>
-              <div id="blk_edge_turn_inner" class="spike-block blk-movement"><div class="blk-row"><span>edge turn</span><input data-param="turnSpeed" type="number" value="${c.turnSpeed}" class="blk-num-input" /><span>%</span><input data-param="turnRot" type="number" value="${c.turnRot}" class="blk-num-input" /><span>rot</span></div></div>
+              <!-- Patrol Movement -->
+              <div id="blk_patrol_inner" class="spike-block blk-movement has-tab">
+                <div class="blk-row">
+                  <span>speed</span>
+                  <input data-param="patrolSpeed" type="number" min="15" max="95" step="5" value="${c.patrolSpeed}" class="blk-num-input" />
+                  <span>% &amp;</span>
+                  ${dirSelectHtml('patrolDir', c.patrolDir)}
+                </div>
+                <div class="blk-ar-sub">سرعة ${c.patrolSpeed}% مع ${dirArabicLabel(c.patrolDir)}</div>
+              </div>
+
+              <!-- Nested If Edge Color -->
+              <div class="rounded-lg border border-orange-300 bg-orange-50/70 overflow-hidden">
+                <div class="bg-gradient-to-b from-amber-500 to-orange-600 text-white px-3 py-2">
+                  <div class="blk-row">
+                    <span>if</span>
+                    <span class="operator-pill">
+                      <span class="sensor-pill">
+                        <span>C reflection &lt;</span>
+                        <input data-param="reflectThreshold" type="number" min="10" max="90" step="5" value="${c.reflectThreshold}" class="blk-num-input" />
+                        <span>%</span>
+                      </span>
+                      <span>or</span>
+                      <span class="sensor-pill">F reflection &lt; ${c.reflectThreshold}%</span>
+                    </span>
+                    <span>then</span>
+                  </div>
+                  <div class="blk-ar-sub">لو حساس اللون C أو F قرا أقل من ${c.reflectThreshold}% (قرب الحافة)</div>
+                </div>
+                <div class="p-2.5 space-y-2.5 border-l-[12px] border-orange-500 bg-white/80">
+                  <div id="blk_edge_rev_inner" class="spike-block blk-movement has-tab">
+                    <div class="blk-row">
+                      <span>speed</span>
+                      <input data-param="revSpeed" type="number" min="20" max="100" step="5" value="${c.revSpeed}" class="blk-num-input" />
+                      <span>% &amp;</span>
+                      ${dirSelectHtml('revDir', c.revDir)}
+                      <span>for</span>
+                      <input data-param="revRot" type="number" min="0.5" max="4" step="0.5" value="${c.revRot}" class="blk-num-input" />
+                      <span>rot</span>
+                    </div>
+                    <div class="blk-ar-sub">سرعة ${c.revSpeed}% مع ${dirArabicLabel(c.revDir)} لـ ${c.revRot} لفة</div>
+                  </div>
+
+                  <div id="blk_edge_turn_inner" class="spike-block blk-movement">
+                    <div class="blk-row">
+                      <span>speed</span>
+                      <input data-param="turnSpeed" type="number" min="10" max="60" step="5" value="${c.turnSpeed}" class="blk-num-input" />
+                      <span>% &amp;</span>
+                      ${dirSelectHtml('turnDir', c.turnDir)}
+                      <span>for</span>
+                      <input data-param="turnRot" type="number" min="1" max="6" step="0.5" value="${c.turnRot}" class="blk-num-input" />
+                      <span>rot</span>
+                    </div>
+                    <div class="blk-ar-sub">سرعة ${c.turnSpeed}% مع ${dirArabicLabel(c.turnDir)} لـ ${c.turnRot} لفات</div>
+                  </div>
+                </div>
+              </div>
             </div>
             <div class="spike-c-footer">↻</div>
           </div>
-          <div id="blk_when_dist" class="spike-block blk-events hat-block has-tab" style="left:16px;top:760px;"><div class="blk-row"><span>when D closer than</span><input data-param="distThreshold" type="number" value="${c.distThreshold}" class="blk-num-input" /><span>cm</span></div></div>
-          <div id="blk_attack_loop" class="spike-c-block" style="left:16px;top:835px;width:495px;">
-            <div class="spike-c-header"><div class="blk-row"><span>forever (push bottle out)</span></div></div>
+
+          <!-- STACK 2 (Below Stack 1): Ultrasonic Attack Stack -->
+          <div id="blk_when_dist" data-stack="2" class="spike-block blk-events hat-block has-tab" style="left: 16px; top: 760px;">
+            <div class="blk-row">
+              <span>when</span>
+              <span class="sensor-pill">
+                <span>D closer than</span>
+                <input data-param="distThreshold" type="number" min="10" max="65" step="5" value="${c.distThreshold}" class="blk-num-input" />
+                <span>cm</span>
+              </span>
+            </div>
+            <div class="blk-ar-sub">لما حساس المسافات D يلقط إزازة أقرب من ${c.distThreshold} سم</div>
+          </div>
+
+          <div id="blk_attack_loop" data-stack="2" class="spike-c-block" style="left: 16px; top: 835px; width: 495px;">
+            <div class="spike-c-header">
+              <div class="blk-row"><span>forever (push bottle out)</span></div>
+              <div class="blk-ar-sub">اندفاع مستمر لزق الإزازة وإخراجها بره الحلبة</div>
+            </div>
             <div class="spike-c-body">
-              <div id="blk_attack_surge" class="spike-block blk-movement"><div class="blk-row"><span>attack</span><input data-param="attackSpeed" type="number" value="${c.attackSpeed}" class="blk-num-input" /><span>%</span>${dirSelectHtml('attackDir', c.attackDir)}</div></div>
-              <div id="blk_stop_stack" class="spike-block blk-control"><div class="blk-row"><span>stop</span><select data-param="stopThisStack" class="blk-pill-select"><option value="true" ${c.stopThisStack?'selected':''}>this stack</option><option value="false" ${!c.stopThisStack?'selected':''}>disabled</option></select></div></div>
+              <div id="blk_attack_surge" class="spike-block blk-movement has-tab">
+                <div class="blk-row">
+                  <span>speed</span>
+                  <input data-param="attackSpeed" type="number" min="30" max="100" step="5" value="${c.attackSpeed}" class="blk-num-input" />
+                  <span>% &amp;</span>
+                  ${dirSelectHtml('attackDir', c.attackDir)}
+                </div>
+                <div class="blk-ar-sub">سرعة ${c.attackSpeed}% مع ${dirArabicLabel(c.attackDir)} لدفع الإزازة</div>
+              </div>
+
+              <div id="blk_stop_stack" class="spike-block blk-control">
+                <div class="blk-row">
+                  <span>stop</span>
+                  <select data-param="stopThisStack" class="blk-pill-select">
+                    <option value="true" ${c.stopThisStack ? 'selected' : ''}>this stack ▾</option>
+                    <option value="false" ${!c.stopThisStack ? 'selected' : ''}>disabled (off) ▾</option>
+                  </select>
+                </div>
+                <div class="blk-ar-sub">إيقاف الاندفاع بعد إخراج الإزازة من الحلبة</div>
+              </div>
             </div>
             <div class="spike-c-footer">↻</div>
           </div>
         `;
-        blocksBoard.querySelectorAll('[data-param]').forEach((inp) => {
-          inp.addEventListener('change', (e) => {
-            const p = e.currentTarget.getAttribute('data-param');
-            if (p === 'stopThisStack') state.code[p] = e.currentTarget.value === 'true';
-            else if (['motors', 'initDir', 'patrolDir', 'revDir', 'turnDir', 'attackDir'].includes(p)) state.code[p] = e.currentTarget.value;
-            else state.code[p] = parseFloat(e.currentTarget.value) || 0;
-          });
+
+        // Apply saved free-drag positions if user moved any block manually
+        Object.keys(state.blockPositions).forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.style.left = state.blockPositions[id].left + 'px';
+            el.style.top = state.blockPositions[id].top + 'px';
+          }
         });
+
+        bindBlockControls();
         attachFreeDragHandlers();
+        adjustBoardHeight();
       }
 
+      // Clean non-overlapping vertical layout used on init and Reset Blocks
       function layoutBlocksCleanly() {
         state.blockPositions = {};
         buildBlocksMarkup();
-        let y = 14;
-        ['blk_start', 'blk_motors', 'blk_init_speed', 'blk_init_move', 'blk_forever_main'].forEach((id) => {
-          const el = document.getElementById(id); if (!el) return;
-          el.style.left = '16px'; el.style.top = y + 'px'; y += el.offsetHeight + 8;
+
+        const stack1Ids = ['blk_start', 'blk_motors', 'blk_init_speed', 'blk_init_move', 'blk_forever_main'];
+        let yCursor = 14;
+        stack1Ids.forEach((id) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.style.left = '16px';
+          el.style.top = yCursor + 'px';
+          yCursor += el.offsetHeight + 8;
         });
-        y += 22;
-        ['blk_when_dist', 'blk_attack_loop'].forEach((id) => {
-          const el = document.getElementById(id); if (!el) return;
-          el.style.left = '16px'; el.style.top = y + 'px'; y += el.offsetHeight + 8;
+
+        // Clear gap before Stack 2
+        yCursor += 22;
+        const stack2Ids = ['blk_when_dist', 'blk_attack_loop'];
+        stack2Ids.forEach((id) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.style.left = '16px';
+          el.style.top = yCursor + 'px';
+          yCursor += el.offsetHeight + 8;
         });
-        blocksBoard.style.height = Math.max(760, y + 90) + 'px';
+
+        adjustBoardHeight(yCursor + 90);
       }
 
-      function attachFreeDragHandlers() {
+      function adjustBoardHeight(minHeight = 980) {
+        let maxBottom = minHeight;
         blocksBoard.querySelectorAll(':scope > .spike-block, :scope > .spike-c-block').forEach((el) => {
-          el.addEventListener('pointerdown', (e) => {
-            if (e.target.closest('input, select, button')) return;
-            e.preventDefault(); el.setPointerCapture(e.pointerId);
-            const sx = e.clientX, sy = e.clientY, sl = parseFloat(el.style.left) || 0, st = parseFloat(el.style.top) || 0;
-            const onMove = (ev) => { el.style.left = Math.max(8, sl + ev.clientX - sx) + 'px'; el.style.top = Math.max(8, st + ev.clientY - sy) + 'px'; };
-            const onUp = () => { el.removeEventListener('pointermove', onMove); el.removeEventListener('pointerup', onUp); };
-            el.addEventListener('pointermove', onMove); el.addEventListener('pointerup', onUp);
+          const top = parseFloat(el.style.top) || 0;
+          const bottom = top + el.offsetHeight + 110;
+          if (bottom > maxBottom) maxBottom = bottom;
+        });
+        blocksBoard.style.height = Math.max(760, maxBottom) + 'px';
+      }
+
+      function bindBlockControls() {
+        blocksBoard.querySelectorAll('[data-param]').forEach((input) => {
+          ['pointerdown', 'mousedown', 'touchstart'].forEach((evName) => {
+            input.addEventListener(evName, (ev) => ev.stopPropagation());
+          });
+
+          input.addEventListener('change', (ev) => {
+            fxEngine.playBlockSnap();
+            const target = ev.currentTarget;
+            const param = target.getAttribute('data-param');
+            if (!param) return;
+
+            if (param === 'stopThisStack') {
+              state.code.stopThisStack = target.value === 'true';
+            } else if (['motors', 'initDir', 'patrolDir', 'revDir', 'turnDir', 'attackDir'].includes(param)) {
+              state.code[param] = target.value;
+            } else {
+              const num = parseFloat(target.value);
+              if (!Number.isNaN(num)) {
+                state.code[param] = num;
+              }
+            }
+
+            const savedPos = {};
+            blocksBoard.querySelectorAll(':scope > .spike-block, :scope > .spike-c-block').forEach((el) => {
+              savedPos[el.id] = {
+                left: parseFloat(el.style.left) || 16,
+                top: parseFloat(el.style.top) || 14
+              };
+            });
+            state.blockPositions = savedPos;
+            buildBlocksMarkup();
           });
         });
       }
 
-      document.getElementById('resetBlocksBtn').addEventListener('click', () => { state.code = { ...DEFAULT_CODE }; layoutBlocksCleanly(); showToast('تمت إعادة ضبط البلوكات.', 'success'); });
+      // Free 2D Drag & Drop anywhere on the blocks canvas
+      function attachFreeDragHandlers() {
+        const draggables = blocksBoard.querySelectorAll(':scope > .spike-block, :scope > .spike-c-block');
+        draggables.forEach((el) => {
+          el.addEventListener('pointerdown', (e) => {
+            if (e.target.closest('input, select, button')) return;
+            e.preventDefault();
+            el.setPointerCapture(e.pointerId);
+            fxEngine.playBlockSnap();
 
-      ['matWheels', 'matBody', 'matBattery', 'matSensors'].forEach((id) => {
-        document.getElementById(id).addEventListener('change', (e) => {
-          const key = id.replace('mat', '').toLowerCase();
-          state.materials[key] = e.target.value;
+            const boardRect = blocksBoard.getBoundingClientRect();
+            const startLeft = parseFloat(el.style.left) || 0;
+            const startTop = parseFloat(el.style.top) || 0;
+            const startX = e.clientX;
+            const startY = e.clientY;
+
+            el.style.zIndex = '50';
+
+            function onMove(moveEv) {
+              const dx = moveEv.clientX - startX;
+              const dy = moveEv.clientY - startY;
+              const maxLeft = Math.max(8, boardRect.width - el.offsetWidth - 10);
+              const nextLeft = Math.max(8, Math.min(maxLeft, startLeft + dx));
+              const nextTop = Math.max(8, startTop + dy);
+
+              el.style.left = nextLeft + 'px';
+              el.style.top = nextTop + 'px';
+              state.blockPositions[el.id] = { left: nextLeft, top: nextTop };
+              adjustBoardHeight();
+            }
+
+            function onUp() {
+              el.style.zIndex = '';
+              fxEngine.playBlockSnap();
+              el.removeEventListener('pointermove', onMove);
+              el.removeEventListener('pointerup', onUp);
+              el.removeEventListener('pointercancel', onUp);
+            }
+
+            el.addEventListener('pointermove', onMove);
+            el.addEventListener('pointerup', onUp);
+            el.addEventListener('pointercancel', onUp);
+          });
+        });
+      }
+
+      document.getElementById('resetBlocksBtn').addEventListener('click', () => {
+        fxEngine.playBlockSnap();
+        state.code = { ...DEFAULT_CODE };
+        layoutBlocksCleanly();
+        showToast('تم إعادة ضبط جميع البلوكات والقيم والاتجاهات لحالتها الأصلية.', 'success');
+      });
+
+      // -----------------------------------------------------------------------
+      // 6. CHEMISTRY MATERIAL SELECTORS
+      // -----------------------------------------------------------------------
+      const matWheelsEl = document.getElementById('matWheels');
+      const matBodyEl = document.getElementById('matBody');
+      const matBatteryEl = document.getElementById('matBattery');
+      const matSensorsEl = document.getElementById('matSensors');
+
+      function updateMaterialDescriptions() {
+        const w = MATERIALS.wheels[state.materials.wheels];
+        const b = MATERIALS.body[state.materials.body];
+        const bat = MATERIALS.battery[state.materials.battery];
+        const s = MATERIALS.sensors[state.materials.sensors];
+
+        document.getElementById('descWheels').textContent = `${w.en} — ${w.ar}`;
+        document.getElementById('descBody').textContent = `${b.en} — ${b.ar}`;
+        document.getElementById('descBattery').textContent = `${bat.en} — ${bat.ar}`;
+        document.getElementById('descSensors').textContent = `${s.en} — ${s.ar}`;
+      }
+
+      [matWheelsEl, matBodyEl, matBatteryEl, matSensorsEl].forEach((sel) => {
+        sel.addEventListener('change', () => {
+          fxEngine.playBlockSnap();
+          state.materials.wheels = matWheelsEl.value;
+          state.materials.body = matBodyEl.value;
+          state.materials.battery = matBatteryEl.value;
+          state.materials.sensors = matSensorsEl.value;
           updateMaterialDescriptions();
         });
       });
+
       document.getElementById('defaultMaterialsBtn').addEventListener('click', () => {
-        state.materials = { wheels: 'tpe', body: 'abs', battery: 'lipo', sensors: 'pzt_si_cu' };
-        document.getElementById('matWheels').value = 'tpe';
-        document.getElementById('matBody').value = 'abs';
-        document.getElementById('matBattery').value = 'lipo';
-        document.getElementById('matSensors').value = 'pzt_si_cu';
+        fxEngine.playBlockSnap();
+        state.materials = {
+          wheels: 'tpe',
+          body: 'abs',
+          battery: 'lipo',
+          sensors: 'pzt_si_cu'
+        };
+        matWheelsEl.value = 'tpe';
+        matBodyEl.value = 'abs';
+        matBatteryEl.value = 'lipo';
+        matSensorsEl.value = 'pzt_si_cu';
         updateMaterialDescriptions();
+        showToast('تمت استعادة المواد الكيميائية الأصلية لروبوت SPIKE Prime.', 'info');
       });
-      function updateMaterialDescriptions() {
-        document.getElementById('descWheels').textContent = MATERIALS.wheels[state.materials.wheels].ar;
-        document.getElementById('descBody').textContent = MATERIALS.body[state.materials.body].ar;
-        document.getElementById('descBattery').textContent = MATERIALS.battery[state.materials.battery].ar;
-        document.getElementById('descSensors').textContent = MATERIALS.sensors[state.materials.sensors].ar;
-      }
+
+      // -----------------------------------------------------------------------
+      // 7. RECTANGULAR SUMO ARENA, 5 BOTTLES, BREAK/SKID & CONTINUOUS MOTION
+      // -----------------------------------------------------------------------
+      const sumoArena = document.getElementById('sumoArena');
 
       function resetArenaState() {
-        state.running = false; state.simTime = 0;
-        state.robot = { x: 22, y: 50, angle: 0.1, phase: 'init_turn', phaseTimer: 0, stepIdx: 0, cracked: false, heatDamaged: false, crackHits: 0, skidding: false, fellOffRing: false, skidSpin: 0, attackCooldown: 0 };
+        state.running = false;
+        state.simTime = 0;
+        state.robot = {
+          x: 22,
+          y: 50,
+          angle: 0.1,
+          phase: 'init_turn',
+          phaseTimer: 0,
+          stepIdx: 0,
+          cracked: false,
+          heatDamaged: false,
+          crackHits: 0,
+          skidding: false,
+          fellOffRing: false,
+          skidSpin: 0,
+          attackCooldown: 0
+        };
         state.bottles = [
           { id: 1, x: 52, y: 26, vx: 0, vy: 0, out: false, label: 'Bottle 1', lastHitSoundMs: 0 },
           { id: 2, x: 75, y: 32, vx: 0, vy: 0, out: false, label: 'Bottle 2', lastHitSoundMs: 0 },
@@ -701,99 +1631,1373 @@
           { id: 4, x: 76, y: 70, vx: 0, vy: 0, out: false, label: 'Bottle 4', lastHitSoundMs: 0 },
           { id: 5, x: 46, y: 74, vx: 0, vy: 0, out: false, label: 'Bottle 5', lastHitSoundMs: 0 }
         ];
+        blocksBoard.querySelectorAll('.spike-block').forEach((el) => el.classList.remove('active-exec'));
+        document.getElementById('telemetryStatus').textContent = 'Ready / جاهز';
+        document.getElementById('telemetryDist').textContent = '-- cm';
+        document.getElementById('telemetryReflect').textContent = '85%';
         document.getElementById('outCountBadge').textContent = 'Out: 0 / 5';
+        clearLiveLog('تمت إعادة ضبط الحلبة والروبوت وجاهز للتنفيذ.');
         renderArenaEntities();
       }
-      document.getElementById('resetArenaBtn').addEventListener('click', resetArenaState);
-      document.getElementById('spikePlayBtn').addEventListener('click', () => { state.running = true; state.lastFrameMs = performance.now(); fxEngine.playStartProgram(); });
-      document.getElementById('spikeStopBtn').addEventListener('click', () => { state.running = false; });
 
-      function stepSimulation(dt) {
-        const c = state.code, r = state.robot;
-        const grip = MATERIALS.wheels[state.materials.wheels].grip * MATERIALS.battery[state.materials.battery].power;
-        state.simTime += dt;
-        const target = state.bottles.find((b) => !b.out);
-        if (target) {
-          const ang = Math.atan2(target.y - r.y, target.x - r.x);
-          r.angle += Math.sin(ang - r.angle) * 4 * dt;
-          r.x += Math.cos(r.angle) * 24 * grip * dt;
-          r.y += Math.sin(r.angle) * 24 * grip * dt;
-        } else {
-          r.angle += 1.4 * dt;
-          r.x = 50 + Math.cos(r.angle) * 22;
-          r.y = 50 + Math.sin(r.angle) * 20;
+      let lastLogSignature = '';
+      function appendLiveLog(enText, arText, tone = 'normal') {
+        const sig = `${enText}|${arText}`;
+        if (sig === lastLogSignature) return;
+        lastLogSignature = sig;
+
+        const feed = document.getElementById('liveLogFeed');
+        if (!feed) return;
+        const colorCls =
+          tone === 'error'
+            ? 'text-rose-400 font-bold'
+            : tone === 'warn'
+            ? 'text-amber-300 font-semibold'
+            : tone === 'success'
+            ? 'text-emerald-300 font-semibold'
+            : 'text-slate-200';
+
+        const row = document.createElement('div');
+        row.className = `${colorCls} border-b border-slate-800/80 pb-1`;
+        row.innerHTML = `<span class="ltr-block block">${enText}</span><span class="block opacity-90">${arText}</span>`;
+        feed.prepend(row);
+        while (feed.children.length > 14) {
+          feed.removeChild(feed.lastChild);
         }
+      }
+
+      function clearLiveLog(initialMsg) {
+        lastLogSignature = '';
+        const feed = document.getElementById('liveLogFeed');
+        if (feed) {
+          feed.innerHTML = `<div class="text-slate-300">• ${initialMsg}</div>`;
+        }
+      }
+
+      // Inspect actual spatial layout & connectivity of blocks on the board
+      function parseExecutionPlanFromBoard() {
+        const getTop = (id) => {
+          const el = document.getElementById(id);
+          return el ? parseFloat(el.style.top) || 0 : 99999;
+        };
+        const getLeft = (id) => {
+          const el = document.getElementById(id);
+          return el ? parseFloat(el.style.left) || 0 : 99999;
+        };
+
+        const startTop = getTop('blk_start');
+        const startLeft = getLeft('blk_start');
+
+        const isAttachedUnderStart = (id) => {
+          const top = getTop(id);
+          const left = getLeft(id);
+          return top > startTop + 20 && Math.abs(left - startLeft) < 130;
+        };
+
+        const stack1Candidates = [
+          { id: 'blk_motors', type: 'motors', top: getTop('blk_motors') },
+          { id: 'blk_init_speed', type: 'init_speed', top: getTop('blk_init_speed') },
+          { id: 'blk_init_move', type: 'init_move', top: getTop('blk_init_move') },
+          { id: 'blk_forever_main', type: 'forever_main', top: getTop('blk_forever_main') }
+        ]
+          .filter((b) => isAttachedUnderStart(b.id))
+          .sort((a, b) => a.top - b.top);
+
+        const motorsIdx = stack1Candidates.findIndex((b) => b.type === 'motors');
+        const firstMoveIdx = stack1Candidates.findIndex((b) => b.type === 'init_move' || b.type === 'forever_main');
+
+        const distTop = getTop('blk_when_dist');
+        const distLeft = getLeft('blk_when_dist');
+        const attackTop = getTop('blk_attack_loop');
+        const attackLeft = getLeft('blk_attack_loop');
+        const ultrasonicAttached = attackTop > distTop + 20 && Math.abs(attackLeft - distLeft) < 130;
+
+        return {
+          orderedSteps: stack1Candidates,
+          hasMotorsBlock: motorsIdx !== -1,
+          motorsBeforeMove: motorsIdx !== -1 && (firstMoveIdx === -1 || motorsIdx < firstMoveIdx),
+          hasInitSpeed: stack1Candidates.some((b) => b.type === 'init_speed'),
+          hasInitMove: stack1Candidates.some((b) => b.type === 'init_move'),
+          hasForeverLoop: stack1Candidates.some((b) => b.type === 'forever_main'),
+          ultrasonicAttached
+        };
+      }
+
+      document.getElementById('resetArenaBtn').addEventListener('click', () => {
+        fxEngine.playBlockSnap();
+        resetArenaState();
+        showToast('تمت إعادة ضبط الحلبة المستطيلة والزجاجات الخمسة.', 'info');
+      });
+
+      document.getElementById('spikePlayBtn').addEventListener('click', () => {
+        if (state.robot.cracked) {
+          fxEngine.playWrongAnswer();
+          showToast('الروبوت مكسور! اضغط Reset Ring أو غيّر مادة الهيكل لـ ABS الأول.', 'warn');
+          return;
+        }
+        if (state.robot.fellOffRing) {
+          fxEngine.playWrongAnswer();
+          showToast('الروبوت وقع بره الحلبة بسبب الزحلقة! اضغط Reset Ring لإعادته.', 'warn');
+          return;
+        }
+
+        const plan = parseExecutionPlanFromBoard();
+        if (!plan.hasMotorsBlock) {
+          state.running = false;
+          fxEngine.playWrongAnswer();
+          document.getElementById('telemetryStatus').textContent = '⛔ No Motors / متوقف';
+          const msgEn = 'STOPPED: "set movement motors" block is detached or missing!';
+          const msgAr = 'تم توقيف الروبوت بسبب عدم وجود بلوك تعريف المواتير (set movement motors) تحت البداية!';
+          document.getElementById('liveEventBox').innerHTML = `<div class="ltr-block font-extrabold text-rose-700">${msgEn}</div><div class="text-rose-900 mt-0.5">${msgAr}</div>`;
+          appendLiveLog(msgEn, msgAr, 'error');
+          showToast(msgAr, 'warn');
+          return;
+        }
+
+        if (!plan.motorsBeforeMove) {
+          state.running = false;
+          fxEngine.playWrongAnswer();
+          document.getElementById('telemetryStatus').textContent = '⛔ Order Error / خطأ ترتيب';
+          const msgEn = 'STOPPED: Movement block placed BEFORE "set movement motors"!';
+          const msgAr = 'تم توقيف الروبوت بسبب وضع بلوك الحركة قبل بلوك تعريف المواتير! رتب تعريف المواتير الأول.';
+          document.getElementById('liveEventBox').innerHTML = `<div class="ltr-block font-extrabold text-rose-700">${msgEn}</div><div class="text-rose-900 mt-0.5">${msgAr}</div>`;
+          appendLiveLog(msgEn, msgAr, 'error');
+          showToast(msgAr, 'warn');
+          return;
+        }
+
+        if (plan.orderedSteps.length <= 1) {
+          state.running = false;
+          fxEngine.playWrongAnswer();
+          document.getElementById('telemetryStatus').textContent = '⛔ No Motion / مفيش حركة';
+          const msgEn = 'STOPPED: No movement blocks attached under "when program starts"!';
+          const msgAr = 'تم توقيف الروبوت لعدم وجود بلوكات حركة متصلة تحت "when program starts".';
+          document.getElementById('liveEventBox').innerHTML = `<div class="ltr-block font-extrabold text-amber-800">${msgEn}</div><div class="text-amber-950 mt-0.5">${msgAr}</div>`;
+          appendLiveLog(msgEn, msgAr, 'warn');
+          return;
+        }
+
+        if (!state.running) {
+          state.running = true;
+          state.robot.stepIdx = 0;
+          state.robot.phaseTimer = 0;
+          state.lastFrameMs = performance.now();
+          fxEngine.playStartProgram();
+          document.getElementById('telemetryStatus').textContent = 'Running / شغال';
+          appendLiveLog(
+            `Program Started! Motors: ${state.code.motors} | Body: ${state.materials.body.toUpperCase()} | Wheels: ${state.materials.wheels}`,
+            `بدأ التشغيل! المواتير: ${state.code.motors} | الهيكل: ${state.materials.body} | العجلات: ${state.materials.wheels}`,
+            'success'
+          );
+          showToast('بدأ تشغيل كود SPIKE Prime حسب ترتيب البلوكات الفعلي!', 'success');
+        }
+      });
+
+      document.getElementById('spikeStopBtn').addEventListener('click', () => {
+        state.running = false;
+        fxEngine.playBlockSnap();
+        blocksBoard.querySelectorAll('.spike-block').forEach((el) => el.classList.remove('active-exec'));
+        document.getElementById('telemetryStatus').textContent = 'Stopped / متوقف';
+        showToast('تم إيقاف الكود.', 'warn');
+      });
+
+      function highlightActiveBlock(blockId) {
+        blocksBoard.querySelectorAll('.spike-block').forEach((el) => el.classList.remove('active-exec'));
+        const el = document.getElementById(blockId);
+        if (el) el.classList.add('active-exec');
+      }
+
+      function applyDirectionStep(mode, speedPct, dt) {
+        const wMat = MATERIALS.wheels[state.materials.wheels];
+        const batMat = MATERIALS.battery[state.materials.battery];
+        const bodyMat = MATERIALS.body[state.materials.body];
+        const r = state.robot;
+
+        if (r.cracked || r.fellOffRing) return;
+
+        const heatPenalty = state.materials.body === 'uv_aged' ? (r.heatDamaged ? 0.42 : 0.68) : 1.0;
+        const speedRatio = Math.max(0.08, speedPct / 100);
+        const traction = wMat.grip * batMat.power * (0.85 + 0.15 * bodyMat.durability) * heatPenalty;
+
+        if (state.materials.wheels === 'hard_plastic' && speedPct >= 25) {
+          r.skidding = true;
+          r.skidSpin += dt * 8.5;
+          r.angle += Math.sin(r.skidSpin) * 2.8 * dt;
+        } else {
+          r.skidding = false;
+        }
+
+        // Play subtle motor hum / wheel skid sound + haptic
+        fxEngine.playMotorHum(speedPct, r.skidding);
+
+        if (mode === 'forward') {
+          const dist = speedRatio * 34 * traction * dt;
+          r.x += Math.cos(r.angle) * dist;
+          r.y += Math.sin(r.angle) * dist;
+        } else if (mode === 'backward') {
+          const revEfficiency = state.materials.wheels === 'hard_plastic' ? 0.12 : 1.0;
+          const dist = speedRatio * 34 * traction * revEfficiency * dt;
+          r.x -= Math.cos(r.angle) * dist;
+          r.y -= Math.sin(r.angle) * dist;
+        } else if (mode === 'turn_right') {
+          const angVel = Math.max(0.6, speedRatio * 3.5) * traction;
+          r.angle += angVel * dt;
+          r.x += Math.cos(r.angle) * 6 * traction * dt;
+          r.y += Math.sin(r.angle) * 6 * traction * dt;
+        } else if (mode === 'turn_left') {
+          const angVel = Math.max(0.6, speedRatio * 3.5) * wMat.slipResist * batMat.power * heatPenalty;
+          r.angle -= angVel * dt;
+          r.x += Math.cos(r.angle) * 6 * traction * dt;
+          r.y += Math.sin(r.angle) * 6 * traction * dt;
+        }
+      }
+
+      function computeNearestBottleDistance() {
+        const r = state.robot;
+        let minDist = 999;
         state.bottles.forEach((b) => {
           if (b.out) return;
-          const d = Math.hypot(b.x - r.x, b.y - r.y);
-          if (d < 8) {
-            b.vx = Math.cos(r.angle) * 35 * grip;
-            b.vy = Math.sin(r.angle) * 35 * grip;
-            fxEngine.playBottleHit();
-          }
-          b.x += b.vx * dt; b.y += b.vy * dt; b.vx *= 0.92; b.vy *= 0.92;
-          if (b.x < 0 || b.x > 100 || b.y < 0 || b.y > 100) { b.out = true; fxEngine.playBottleOut(); }
+          const dx = b.x - r.x;
+          const dy = b.y - r.y;
+          const d = Math.hypot(dx, dy) * 1.15;
+          if (d < minDist) minDist = d;
         });
+        return minDist;
+      }
+
+      function computeColorReflection() {
+        const r = state.robot;
+        const nearLeft = r.x - 4;
+        const nearRight = 96 - r.x;
+        const nearTop = r.y - 4;
+        const nearBottom = 96 - r.y;
+        const edgeDist = Math.min(nearLeft, nearRight, nearTop, nearBottom);
+        if (edgeDist < 6.5) {
+          return 28;
+        }
+        return 86;
+      }
+
+      function stepSimulation(dt) {
+        const c = state.code;
+        const r = state.robot;
+        const wMat = MATERIALS.wheels[state.materials.wheels];
+        const batMat = MATERIALS.battery[state.materials.battery];
+        const sMat = MATERIALS.sensors[state.materials.sensors];
+        const plan = parseExecutionPlanFromBoard();
+
+        if (r.cracked || r.fellOffRing) {
+          state.running = false;
+          return;
+        }
+
+        if (!plan.hasMotorsBlock || !plan.motorsBeforeMove) {
+          state.running = false;
+          fxEngine.playWrongAnswer();
+          const msgEn = 'STOPPED: Motors block detached or moved out of order!';
+          const msgAr = 'تم توقيف الروبوت بسبب تحريك أو فصل بلوك تعريف المواتير!';
+          document.getElementById('telemetryStatus').textContent = '⛔ Stopped / متوقف';
+          document.getElementById('liveEventBox').innerHTML = `<div class="ltr-block font-extrabold text-rose-700">${msgEn}</div><div class="text-rose-900 mt-0.5">${msgAr}</div>`;
+          appendLiveLog(msgEn, msgAr, 'error');
+          return;
+        }
+
+        state.simTime += dt;
+        if (r.attackCooldown > 0) r.attackCooldown -= dt;
+
+        const distCm = computeNearestBottleDistance();
+        const reflection = computeColorReflection();
+        const latencyDelay = sMat.latency;
+        const activeBottles = state.bottles.filter((b) => !b.out);
+
+        const speedBlockIdx = plan.orderedSteps.findIndex((b) => b.type === 'init_speed');
+        const moveBlockIdx = plan.orderedSteps.findIndex((b) => b.type === 'init_move');
+        const effectiveInitSpeed = speedBlockIdx !== -1 && speedBlockIdx < moveBlockIdx ? c.initSpeed : 35;
+
+        if (
+          plan.ultrasonicAttached &&
+          activeBottles.length > 0 &&
+          distCm < c.distThreshold &&
+          state.simTime > latencyDelay &&
+          r.attackCooldown <= 0
+        ) {
+          if (r.phase !== 'attack') {
+            appendLiveLog(
+              `Ultrasonic D < ${c.distThreshold}cm! Attacking at ${c.attackSpeed}% (${c.attackDir})`,
+              `حساس D لقط إزازة أقرب من ${c.distThreshold} سم! اندفاع بسرعة ${c.attackSpeed}%`,
+              'warn'
+            );
+          }
+          r.phase = 'attack';
+        } else if ((activeBottles.length === 0 || !plan.ultrasonicAttached) && r.phase === 'attack') {
+          r.phase = plan.hasForeverLoop ? 'patrol' : 'done';
+        }
+
+        if (
+          plan.hasForeverLoop &&
+          r.phase !== 'attack' &&
+          reflection < c.reflectThreshold &&
+          r.phase !== 'reverse' &&
+          r.phase !== 'turn_left'
+        ) {
+          r.phase = 'reverse';
+          r.phaseTimer = 0;
+          appendLiveLog(
+            `Edge detected (Reflection ${reflection}% < ${c.reflectThreshold}%)! Reversing...`,
+            `حساس اللون لقط الحافة (${reflection}% < ${c.reflectThreshold}%)! محاولة الرجوع...`,
+            'warn'
+          );
+        }
+
+        if (r.phase === 'init_turn') {
+          if (!plan.hasInitMove) {
+            r.phase = plan.hasForeverLoop ? 'patrol' : 'done';
+          } else {
+            highlightActiveBlock('blk_init_move');
+            applyDirectionStep(c.initDir, effectiveInitSpeed, dt);
+            r.phaseTimer += dt;
+            if (r.phaseTimer >= c.initSec) {
+              r.phase = plan.hasForeverLoop ? 'patrol' : 'done';
+              r.phaseTimer = 0;
+            }
+          }
+        } else if (r.phase === 'patrol') {
+          if (!plan.hasForeverLoop) {
+            r.phase = 'done';
+          } else {
+            highlightActiveBlock('blk_patrol_inner');
+            const target = state.bottles.find((b) => !b.out);
+            if (target && (c.patrolDir === 'forward' || c.patrolDir === 'backward')) {
+              const desiredAngle = Math.atan2(target.y - r.y, target.x - r.x);
+              let diff = desiredAngle - r.angle;
+              while (diff > Math.PI) diff -= Math.PI * 2;
+              while (diff < -Math.PI) diff += Math.PI * 2;
+              const steerRate = state.materials.wheels === 'hard_plastic' ? 0.55 : 2.3;
+              r.angle += Math.max(-1.7 * dt, Math.min(1.7 * dt, diff * steerRate));
+            } else if (!target) {
+              r.angle += 0.55 * dt;
+            }
+            applyDirectionStep(c.patrolDir, c.patrolSpeed, dt);
+          }
+        } else if (r.phase === 'reverse') {
+          highlightActiveBlock('blk_edge_rev_inner');
+          applyDirectionStep(c.revDir, c.revSpeed, dt);
+          r.phaseTimer += dt;
+          if (r.phaseTimer >= Math.max(0.35, c.revRot * 0.45)) {
+            r.phase = 'turn_left';
+            r.phaseTimer = 0;
+          }
+        } else if (r.phase === 'turn_left') {
+          highlightActiveBlock('blk_edge_turn_inner');
+          applyDirectionStep(c.turnDir, c.turnSpeed, dt);
+          r.phaseTimer += dt;
+          if (r.phaseTimer >= Math.max(0.45, c.turnRot * 0.35)) {
+            r.phase = 'patrol';
+            r.phaseTimer = 0;
+          }
+        } else if (r.phase === 'attack') {
+          highlightActiveBlock('blk_attack_surge');
+          const target = state.bottles.find((b) => !b.out);
+          if (target) {
+            const aimAngle = Math.atan2(target.y - r.y, target.x - r.x);
+            let diff = aimAngle - r.angle;
+            while (diff > Math.PI) diff -= Math.PI * 2;
+            while (diff < -Math.PI) diff += Math.PI * 2;
+            const aimFactor = state.materials.wheels === 'hard_plastic' ? 1.8 : 8.5;
+            r.angle += diff * Math.min(1, dt * aimFactor);
+          }
+          applyDirectionStep(c.attackDir, c.attackSpeed, dt);
+        } else if (r.phase === 'done') {
+          state.running = false;
+          blocksBoard.querySelectorAll('.spike-block').forEach((el) => el.classList.remove('active-exec'));
+          const msgEn = 'Program finished (No "forever" loop attached).';
+          const msgAr = 'انتهى تنفيذ البلوكات المتصلة (حلقة forever غير متصلة).';
+          document.getElementById('telemetryStatus').textContent = 'Finished / انتهى';
+          document.getElementById('liveEventBox').innerHTML = `<div class="ltr-block font-extrabold text-slate-900">${msgEn}</div><div class="text-slate-700 mt-0.5">${msgAr}</div>`;
+          appendLiveLog(msgEn, msgAr, 'normal');
+          return;
+        }
+
+        // Edge check for smooth hard plastic wheels
+        if (r.x < 3.5 || r.x > 96.5 || r.y < 3.5 || r.y > 96.5) {
+          if (state.materials.wheels === 'hard_plastic') {
+            r.fellOffRing = true;
+            state.running = false;
+            fxEngine.playFellOff();
+            r.x = Math.max(-4, Math.min(104, r.x));
+            r.y = Math.max(-4, Math.min(104, r.y));
+            const msgEn = '🌀 FELL OFF THE RING! Smooth plastic tires skidded at the edge and could not reverse!';
+            const msgAr = '🌀 الروبوت اتزحلق ووقع بره الحلبة! الكاوتش البلاستيك الأملس ما قدرش يفرمل أو يرجع عند الحافة.';
+            document.getElementById('telemetryStatus').textContent = '🌀 Fell Off / وقع';
+            document.getElementById('liveEventBox').innerHTML = `<div class="ltr-block font-extrabold text-rose-700">${msgEn}</div><div class="text-rose-900 mt-0.5">${msgAr}</div>`;
+            appendLiveLog(msgEn, msgAr, 'error');
+            return;
+          }
+        }
+
+        r.x = Math.max(5, Math.min(95, r.x));
+        r.y = Math.max(5, Math.min(95, r.y));
+
+        // Bottle collision, sound/haptics, brittle/UV-aged body cracking, and pushing OUT
+        let newlyKnockedOut = false;
+        const nowMs = performance.now();
+
+        state.bottles.forEach((b) => {
+          if (b.out) {
+            b.x += b.vx * dt;
+            b.y += b.vy * dt;
+            b.vx *= 0.85;
+            b.vy *= 0.85;
+            return;
+          }
+
+          const dx = b.x - r.x;
+          const dy = b.y - r.y;
+          const dist = Math.hypot(dx, dy);
+          const minSep = 7.8;
+
+          if (dist < minSep && dist > 0.001) {
+            const nx = dx / dist;
+            const ny = dy / dist;
+
+            // Play bottle clink & haptic thud on impact (throttled per bottle)
+            if (nowMs - b.lastHitSoundMs > 280) {
+              b.lastHitSoundMs = nowMs;
+              fxEngine.playBottleHit();
+            }
+
+            // 1. Brittle plastic body SHATTERS immediately on impact
+            if (state.materials.body === 'brittle_ps') {
+              r.cracked = true;
+              r.crackHits += 1;
+              state.running = false;
+              fxEngine.playBreakShatter();
+              const msgEn = '💥 HUB & CHASSIS SHATTERED! Brittle polymer broke on impact — robot immobilized!';
+              const msgAr = '💥 الهب والهيكل اتكسروا تمامًا! البلاستيك الهش ما استحملش الخبطة والروبوت وقف ومش قادر يتحرك!';
+              document.getElementById('telemetryStatus').textContent = '💥 Broken / اتكسر';
+              document.getElementById('liveEventBox').innerHTML = `<div class="ltr-block font-extrabold text-rose-700">${msgEn}</div><div class="text-rose-900 mt-0.5">${msgAr}</div>`;
+              appendLiveLog(msgEn, msgAr, 'error');
+              return;
+            }
+
+            // 2. UV/heat-aged polymer suffers structural fatigue and cracks under high-speed impact
+            if (state.materials.body === 'uv_aged') {
+              r.crackHits += 1;
+              r.heatDamaged = true;
+              if (c.attackSpeed >= 65 || r.crackHits >= 2) {
+                r.cracked = true;
+                state.running = false;
+                fxEngine.playBreakShatter();
+                const msgEn = '🔥💥 UV-DEGRADED POLYMER FRACTURED! Free-radical chain scission caused chassis failure!';
+                const msgAr = '🔥💥 البلاستيك المتأثر بالحرارة والأشعة (UV) اتكسر! تكسر السلاسل البوليمرية خلى الهيكل ينهار ويقف!';
+                document.getElementById('telemetryStatus').textContent = '💥 UV Cracked / اتكسر';
+                document.getElementById('liveEventBox').innerHTML = `<div class="ltr-block font-extrabold text-rose-700">${msgEn}</div><div class="text-rose-900 mt-0.5">${msgAr}</div>`;
+                appendLiveLog(msgEn, msgAr, 'error');
+                return;
+              } else {
+                appendLiveLog(
+                  '⚠️ UV-aged polymer weakened on impact — gear torque & speed dropped!',
+                  '⚠️ البلاستيك المتأثر بالحرارة اتشرخ من الخبطة وعزم التروس ضعف جدًا!',
+                  'warn'
+                );
+              }
+            }
+
+            const slipAngleOffset = state.materials.wheels === 'hard_plastic' ? (Math.random() - 0.5) * 1.1 : 0;
+            const pushMultiplier = state.materials.wheels === 'hard_plastic' ? 0.35 : 1.0;
+            const pushPower = (c.attackSpeed / 100) * 60 * wMat.grip * batMat.power * pushMultiplier;
+            b.vx = (nx + slipAngleOffset) * pushPower + Math.cos(r.angle) * 18 * pushMultiplier;
+            b.vy = (ny - slipAngleOffset) * pushPower + Math.sin(r.angle) * 18 * pushMultiplier;
+
+            r.x = b.x - nx * (minSep + 0.5);
+            r.y = b.y - ny * (minSep + 0.5);
+          }
+
+          b.x += b.vx * dt;
+          b.y += b.vy * dt;
+          b.vx *= 0.92;
+          b.vy *= 0.92;
+
+          if (b.x < -1.5 || b.x > 101.5 || b.y < -1.5 || b.y > 101.5) {
+            b.out = true;
+            newlyKnockedOut = true;
+            fxEngine.playBottleOut();
+            b.x = Math.max(-7, Math.min(107, b.x));
+            b.y = Math.max(-7, Math.min(107, b.y));
+            appendLiveLog(
+              `✅ Bottle ${b.id} pushed OUT of the rectangular ring!`,
+              `✅ تم إخراج الإزازة رقم ${b.id} بره الحلبة المستطيلة!`,
+              'success'
+            );
+          }
+        });
+
+        if (r.cracked || r.fellOffRing) return;
+
+        if (newlyKnockedOut && c.stopThisStack) {
+          r.attackCooldown = 0.65;
+          r.phase = plan.hasForeverLoop ? 'patrol' : 'done';
+          highlightActiveBlock('blk_stop_stack');
+        }
+
         const outCount = state.bottles.filter((b) => b.out).length;
-        document.getElementById('outCountBadge').textContent = `Out: ${outCount} / 5`;
-        document.getElementById('telemetryStatus').textContent = 'Running / شغال';
+        document.getElementById('outCountBadge').textContent = `Out: ${outCount} / ${state.bottles.length}`;
+        document.getElementById('telemetryDist').textContent = activeBottles.length ? `${Math.round(distCm)} cm` : 'Clear';
+        document.getElementById('telemetryReflect').textContent = `${reflection}%`;
+
+        let statusText = 'Running / شغال';
+        if (r.skidding) statusText = '🌀 Skidding! / بيتزحلق';
+        else if (r.heatDamaged) statusText = '🔥 UV Weakened / ضعف حراري';
+        else if (outCount === state.bottles.length) statusText = 'Patrolling / مستمر';
+        document.getElementById('telemetryStatus').textContent = statusText;
+
+        let eventEn = `Phase: ${r.phase.toUpperCase()} · Bottles Out: ${outCount}/${state.bottles.length}`;
+        let eventAr = MATERIALS.wheels[state.materials.wheels].ar;
+
+        if (r.skidding) {
+          eventEn = `🌀 WHEEL SKIDDING! Smooth hard plastic lost grip and slipped!`;
+          eventAr = `🌀 العجلات بتتزحلق ومش قادرة تتحكم! البلاستيك الأملس فقد التماسك بعكس مطاط TPE.`;
+        } else if (r.heatDamaged) {
+          eventEn = `🔥 UV/Heat-aged polymer weakened! Gears slipping and speed reduced.`;
+          eventAr = `🔥 البلاستيك المتأثر بالحرارة والأشعة (UV) ضعف والتروس بتفوّت وسرعته قلت.`;
+        } else if (outCount === state.bottles.length) {
+          eventEn = `All 5 bottles pushed out! Robot keeps patrolling the white board continuously.`;
+          eventAr = `تم إخراج الـ 5 زجاجات بالكامل! الروبوت مستمر في الحركة ومراقبة الحواف.`;
+        }
+
+        document.getElementById('liveEventBox').innerHTML = `
+          <div class="ltr-block font-extrabold text-amber-950">${eventEn}</div>
+          <div class="text-slate-700 mt-0.5">${eventAr}</div>
+        `;
       }
 
       function renderArenaEntities() {
-        const arena = document.getElementById('sumoArena');
         let html = '<div class="sumo-inner-boundary"></div>';
+
         state.bottles.forEach((b) => {
-          html += `<div style="position:absolute;left:${b.x}%;top:${b.y}%;transform:translate(-50%,-50%);" class="w-5 h-7 rounded-md ${b.out ? 'bg-rose-200 border-rose-500' : 'bg-sky-100 border-sky-600'} border-2 flex items-center justify-center text-[9px] font-black">${b.id}</div>`;
+          const fallenStyle = b.out
+            ? 'transform: translate(-50%, -50%) rotate(82deg) scale(0.9); opacity: 0.85;'
+            : 'transform: translate(-50%, -50%) rotate(0deg);';
+          html += `
+            <div style="position:absolute; left:${b.x}%; top:${b.y}%; ${fallenStyle} transition: opacity 0.2s ease; z-index:15;" title="${b.label}">
+              <div class="flex flex-col items-center">
+                <div class="w-2.5 h-2 rounded-t-sm bg-sky-500 border border-sky-700"></div>
+                <div class="w-4 h-7 rounded-md ${b.out ? 'bg-rose-200 border-rose-500' : 'bg-sky-100 border-sky-600'} border-2 shadow-sm flex items-center justify-center text-[8px] font-black text-slate-800">
+                  ${b.id}
+                </div>
+              </div>
+            </div>
+          `;
         });
+
         const r = state.robot;
-        html += `<div style="position:absolute;left:${r.x}%;top:${r.y}%;transform:translate(-50%,-50%) rotate(${(r.angle * 180) / Math.PI}deg);" class="w-12 h-10 rounded-lg bg-amber-400 border-2 border-amber-700 flex items-center justify-center text-[9px] font-black text-slate-950">SPIKE ▶</div>`;
-        arena.innerHTML = html;
+        const baseDeg = (r.angle * 180) / Math.PI;
+        const visualDeg = r.skidding || r.fellOffRing ? baseDeg + Math.sin(r.skidSpin * 2) * 32 : baseDeg;
+        const chassisBg = r.cracked
+          ? 'bg-rose-600 border-rose-950'
+          : state.materials.body === 'uv_aged'
+          ? 'bg-yellow-600/90 border-amber-900'
+          : 'bg-amber-400 border-amber-600';
+        const wheelColor = state.materials.wheels === 'hard_plastic' ? '#cbd5e1' : '#1e293b';
+        const batBadge = state.materials.battery === 'lipo' ? 'Li-Po' : 'Low';
+        const extraClass = r.cracked ? 'robot-cracked-anim' : '';
+
+        html += `
+          <div class="${extraClass}" style="--deg:${visualDeg}deg; position:absolute; left:${r.x}%; top:${r.y}%; transform: translate(-50%, -50%) rotate(${visualDeg}deg) ${r.skidding || r.fellOffRing ? 'skewX(14deg)' : ''}; z-index:25;">
+            <div class="relative w-14 h-12 flex items-center justify-center">
+              <span style="background:${wheelColor};" class="absolute -top-1.5 left-2 w-8 h-2.5 rounded-sm border border-black ${r.skidding ? 'opacity-65' : ''}"></span>
+              <span style="background:${wheelColor};" class="absolute -bottom-1.5 left-2 w-8 h-2.5 rounded-sm border border-black ${r.skidding ? 'opacity-65' : ''}"></span>
+              <div class="w-12 h-10 rounded-lg ${chassisBg} border-2 shadow-md flex flex-col items-center justify-center relative overflow-hidden">
+                ${
+                  r.cracked
+                    ? `<svg class="absolute inset-0 w-full h-full text-slate-950 opacity-90" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M5 4 L18 17 L12 24 L27 36 M32 6 L20 19 L28 28" />
+                       </svg>
+                       <span class="relative z-10 text-[8px] font-black text-white bg-black/75 px-1 rounded">BROKEN</span>`
+                    : state.materials.body === 'uv_aged'
+                    ? `<span class="text-[8px] font-black text-amber-100 leading-none">UV-AGED</span>
+                       <span class="text-[8px] font-bold text-amber-200 mt-0.5">${batBadge}</span>`
+                    : `<span class="text-[9px] font-black text-slate-950 leading-none">SPIKE</span>
+                       <span class="text-[8px] font-bold text-slate-800 mt-0.5">${batBadge}</span>`
+                }
+              </div>
+              <div class="absolute -right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-0.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-sky-400 border border-slate-900"></span>
+                <span class="text-xs font-black text-rose-600 leading-none">▶</span>
+              </div>
+            </div>
+          </div>
+        `;
+
+        if (r.cracked) {
+          html += `
+            <span style="position:absolute; left:${Math.max(4, r.x - 6)}%; top:${Math.max(4, r.y - 6)}%; z-index:20;" class="w-2 h-2 bg-rose-500 rotate-45 rounded-xs"></span>
+            <span style="position:absolute; left:${Math.min(96, r.x + 5)}%; top:${Math.min(96, r.y + 6)}%; z-index:20;" class="w-2.5 h-1.5 bg-amber-500 -rotate-12 rounded-xs"></span>
+          `;
+        }
+
+        sumoArena.innerHTML = html;
       }
 
       function animationLoop(nowMs) {
+        if (state.running && !quizView.classList.contains('hidden')) {
+          state.running = false;
+        }
         if (state.running) {
-          const dt = Math.min(0.05, Math.max(0.004, (nowMs - state.lastFrameMs) / 1000));
+          const rawDt = (nowMs - state.lastFrameMs) / 1000;
           state.lastFrameMs = nowMs;
+          const dt = Math.min(0.05, Math.max(0.004, rawDt));
           stepSimulation(dt);
           renderArenaEntities();
         }
         requestAnimationFrame(animationLoop);
       }
 
+      // -----------------------------------------------------------------------
+      // 8. 3-PLAYER PROGRESSIVE & PROBABILITY CONTEST ENGINE (8 Qs EACH)
+      // -----------------------------------------------------------------------
       const QUESTION_BANK = [
-        { id: 'q1', tier: 1, category: 'Chemistry', en: 'Which unit in ABS absorbs impact?', ar: 'أي جزء في ABS يمتص الصدمات؟', options: [{ en: 'Polybutadiene', ar: 'بيوتاديين', correct: true }, { en: 'Quartz', ar: 'كوارتز', correct: false }] },
-        { id: 'q2', tier: 2, category: 'Sensors', en: 'What powers Ultrasonic D?', ar: 'ما مبدأ عمل حساس المسافات D؟', options: [{ en: 'Piezoelectric PZT', ar: 'كهرضغطي PZT', correct: true }, { en: 'Gravity', ar: 'جاذبية', correct: false }] }
+        // --- TIER 1 ---
+        {
+          id: 't1_abs_monomers',
+          tier: 1,
+          category: 'Chemistry · Polymers',
+          en: 'Which monomer unit inside ABS copolymer specifically absorbs kinetic impact so bricks do not shatter?',
+          ar: 'أي وحدة بنائية جوه بوليمر ABS مسؤولة تحديدًا عن امتصاص الصدمات عشان القطع ما تتكسرش؟',
+          options: [
+            { en: 'Polybutadiene rubber phase', ar: 'طور البيوتاديين المطاطي', correct: true },
+            { en: 'Styrene aromatic ring', ar: 'حلقة الستيرين العطرية', correct: false },
+            { en: 'Acrylonitrile nitrile group', ar: 'مجموعة النيتريل في الأكريلونيتريل', correct: false },
+            { en: 'Cross-linked epoxy resin', ar: 'راتنج الإيبوكسي المتشابك', correct: false }
+          ]
+        },
+        {
+          id: 't1_tpe_friction',
+          tier: 1,
+          category: 'Hybrid · Tires & Motion',
+          en: 'When the Sumo robot reverses at 65% speed near the board edge, why do TPE tires prevent skidding?',
+          ar: 'لما الروبوت بيرجع لورا بسرعة 65% عند حافة اللوح، ليه عجلات TPE بتمنع الزحلقة؟',
+          options: [
+            { en: 'High viscoelastic surface friction', ar: 'احتكاك سطحي ومرونة لزجة عالية', correct: true },
+            { en: 'Magnetic attraction to white paint', ar: 'تجاذب مغناطيسي مع الطلاء الأبيض', correct: false },
+            { en: 'Zero contact deformation', ar: 'انعدام التلامس والانضغاط تمامًا', correct: false },
+            { en: 'Crystalline metallic rigidity', ar: 'صلابة بلورية معدنية كاملة', correct: false }
+          ]
+        },
+        {
+          id: 't1_color_sensor',
+          tier: 1,
+          category: 'Hybrid · Optics & Code',
+          en: 'Why does Color Sensor C or F read < 50% reflection when crossing off the white Sumo board?',
+          ar: 'ليه حساس الألوان C أو F بيقرا انعكاس أقل من 50% أول ما يخرج بره اللوح الأبيض؟',
+          options: [
+            { en: 'Darker border pigments absorb photons', ar: 'أصباغ الحافة الداكنة بتمتص الفوتونات', correct: true },
+            { en: 'Ultrasonic echo cancels LED light', ar: 'الصدى الفوق صوتي بيلغي ضوء الليد', correct: false },
+            { en: 'Li-Po voltage drops at edges', ar: 'جهد البطارية بيقل عند الحواف', correct: false },
+            { en: 'Copper wires increase resistance', ar: 'أسلاك النحاس بتزود المقاومة', correct: false }
+          ]
+        },
+        {
+          id: 't1_lipo_ions',
+          tier: 1,
+          category: 'Chemistry · Electrochemistry',
+          en: 'During discharge in the SPIKE Hub Li-Po battery, what migrates through the polymer gel electrolyte?',
+          ar: 'أثناء تفريغ الشحنة في بطارية Li-Po جوه الـ Hub، إيه اللي بيتحرك عبر الإلكتروليت البوليمري؟',
+          options: [
+            { en: 'Lithium cations (Li+)', ar: 'أيونات الليثيوم الموجبة Li+', correct: true },
+            { en: 'Free copper atoms (Cu)', ar: 'ذرات النحاس الحرة Cu', correct: false },
+            { en: 'Silicon dioxide crystals', ar: 'بلورات ثاني أكسيد السيليكون', correct: false },
+            { en: 'Neutral styrene monomers', ar: 'مونومرات الستيرين المتعادلة', correct: false }
+          ]
+        },
+        {
+          id: 't1_motors_init',
+          tier: 1,
+          category: 'Code · SPIKE Blocks',
+          en: 'In the initialization stack, why is "set movement motors to B+A" placed before "move right: 100"?',
+          ar: 'في بداية الكود، ليه بلوك "set movement motors to B+A" محطوط قبل بلوك الحركة "move right: 100"؟',
+          options: [
+            { en: 'To bind output ports before driving', ar: 'لربط منافذ المواتير قبل إرسال أمر الحركة', correct: true },
+            { en: 'To calibrate ultrasonic frequency', ar: 'لمعايرة تردد الموجات الفوق صوتية', correct: false },
+            { en: 'To recharge the Hub battery', ar: 'لإعادة شحن بطارية الـ Hub', correct: false },
+            { en: 'To disable color sensor F', ar: 'لتعطيل حساس الألوان F', correct: false }
+          ]
+        },
+        {
+          id: 't1_pzt_effect',
+          tier: 1,
+          category: 'Chemistry · Sensors',
+          en: 'How does the PZT ceramic element inside Ultrasonic Sensor D generate sound waves above 20 kHz?',
+          ar: 'إزاي عنصر سيراميك PZT جوه حساس المسافات D بيولّد موجات فوق صوتية؟',
+          options: [
+            { en: 'Mechanical vibration under AC voltage', ar: 'اهتزاز ميكانيكي تحت تأثير جهد متردد', correct: true },
+            { en: 'Combustion of hydrocarbon gas', ar: 'احتراق غاز هيدروكربوني', correct: false },
+            { en: 'Fluorescence of organic dyes', ar: 'تفلور الأصباغ العضوية', correct: false },
+            { en: 'Thermal expansion of copper coil', ar: 'تمدد حراري لملف النحاس', correct: false }
+          ]
+        },
+        {
+          id: 't1_si_semiconductor',
+          tier: 1,
+          category: 'Chemistry · Electronics',
+          en: 'Why is doped Silicon (Si) essential inside both the Hub processor and the Color Sensor photodiode?',
+          ar: 'ليه السيليكون المطعّم (Si) أساسي في معالج الـ Hub وفي حساس الألوان؟',
+          options: [
+            { en: 'Controlled conductivity via p-n junctions', ar: 'توصيلية متحكم فيها عبر وصلات p-n', correct: true },
+            { en: 'High elasticity like vulcanized rubber', ar: 'مرونة عالية زي المطاط المفلكن', correct: false },
+            { en: 'Complete electrical insulation', ar: 'عزل كهربائي تام', correct: false },
+            { en: 'Liquid electrolyte solubility', ar: 'ذوبان في الإلكتروليت السائل', correct: false }
+          ]
+        },
+        {
+          id: 't1_stop_stack',
+          tier: 1,
+          category: 'Code · Control Flow',
+          en: 'What happens if you remove "stop this stack" from the ultrasonic attack branch?',
+          ar: 'إيه اللي هيحصل لو شلنا بلوك "stop this stack" من مسار الهجوم بتاع حساس المسافات؟',
+          options: [
+            { en: 'The 80% forward loop keeps running', ar: 'حلقة الاندفاع 80% هتفضل شغالة على طول', correct: true },
+            { en: 'The robot immediately turns off', ar: 'الروبوت هيفصل باور فورًا', correct: false },
+            { en: 'Motor ports switch to C+D', ar: 'منافذ المواتير هتتحول لـ C+D', correct: false },
+            { en: 'Reflection threshold becomes 100%', ar: 'نسبة الانعكاس هتبقى 100%', correct: false }
+          ]
+        },
+
+        // --- TIER 2 ---
+        {
+          id: 't2_abs_styrene_acrylo',
+          tier: 2,
+          category: 'Tricky · Chemistry & Gears',
+          en: 'If a gear is made of pure polybutadiene without acrylonitrile or styrene, what fails first under torque?',
+          ar: 'لو ترس اتصنع من بيوتاديين نقي من غير أكريلونيتريل أو ستيرين، إيه أول مشكلة هتحصل وقت العزم؟',
+          options: [
+            { en: 'Gear teeth deform due to low rigidity', ar: 'أسنان الترس هتتني وتتشوه لضعف الصلابة', correct: true },
+            { en: 'The gear conducts high voltage', ar: 'الترس هيوصل تيار كهربائي عالي', correct: false },
+            { en: 'It shatters like brittle window glass', ar: 'هيتكسر زي لوح الزجاج الهش', correct: false },
+            { en: 'It dissolves in atmospheric nitrogen', ar: 'هيدوب في نيتروجين الهواء', correct: false }
+          ]
+        },
+        {
+          id: 't2_edge_or_logic',
+          tier: 2,
+          category: 'Tricky · Code Logic',
+          en: 'Why does the edge condition use "C reflection < 50% OR F reflection < 50%" instead of "AND"?',
+          ar: 'ليه شرط الحافة بيستخدم "OR" بين حساس C وحساس F بدل ما يستخدم "AND"؟',
+          options: [
+            { en: 'Angled approaches hit one sensor first', ar: 'الدخول بزاوية بيخلي حساس واحد يوصل للحافة الأول', correct: true },
+            { en: 'SPIKE Hub only powers one sensor at a time', ar: 'الـ Hub بيشغل حساس واحد بس في المرة', correct: false },
+            { en: 'AND operator works only on integers', ar: 'معامل AND بيشتغل على الأرقام الصحيحة فقط', correct: false },
+            { en: 'Color F measures ultrasonic distance', ar: 'حساس F بيقيس المسافة بالموجات الفوق صوتية', correct: false }
+          ]
+        },
+        {
+          id: 't2_uv_stabilizers',
+          tier: 2,
+          category: 'Tricky · Polymer Chemistry',
+          en: 'Why do LEGO ABS bricks include UV stabilizers and antioxidants alongside organic/inorganic pigments?',
+          ar: 'ليه قطع ABS بتحتوي على مثبتات UV ومضادات أكسدة جنب الأصباغ؟',
+          options: [
+            { en: 'Prevent free-radical chain scission', ar: 'لمنع تكسر السلاسل البوليمرية بالجذور الحرة', correct: true },
+            { en: 'Increase tire rolling friction coefficient', ar: 'لزيادة معامل احتكاك العجلات', correct: false },
+            { en: 'Boost Li-Po cathode redox potential', ar: 'لرفع جهد الكاثود في بطارية Li-Po', correct: false },
+            { en: 'Convert ABS into a superconductor', ar: 'لتحويل ABS لموصل فائق', correct: false }
+          ]
+        },
+        {
+          id: 't2_bottle_push_physics',
+          tier: 2,
+          category: 'Tricky · Hybrid Physics',
+          en: 'During an 80% attack surge, the robot pushes a heavy bottle but its wheels spin in place. Which mismatch explains this?',
+          ar: 'أثناء الاندفاع بسرعة 80%، الروبوت بيزق إزازة تقيلة بس عجلاته بتلف في مكانها. إيه التفسير العلمي؟',
+          options: [
+            { en: 'Motor torque exceeds tire static friction', ar: 'عزم الموتور أكبر من قوة الاحتكاك السكوني للعجلات', correct: true },
+            { en: 'Ultrasonic frequency drops below 50 Hz', ar: 'تردد الموجات الفوق صوتية قل عن 50 هرتز', correct: false },
+            { en: 'ABS acrylonitrile melts at room temp', ar: 'الأكريلونيتريل بينصهر في درجة حرارة الغرفة', correct: false },
+            { en: 'stop this stack reverses polarity', ar: 'أمر stop this stack بيعكس قطبية المواتير', correct: false }
+          ]
+        },
+        {
+          id: 't2_copper_eddy_motors',
+          tier: 2,
+          category: 'Tricky · Motors & Chemistry',
+          en: 'Inside the SPIKE Medium/Large motors, how do Copper (Cu) windings and permanent magnets produce rotation?',
+          ar: 'جوه مواتير SPIKE، إزاي ملفات النحاس (Cu) والمغناطيس الدائم بيولدوا حركة دورانية؟',
+          options: [
+            { en: 'Lorentz force on current-carrying coils', ar: 'قوة لورنتز المؤثرة على الملفات الحاملة للتيار', correct: true },
+            { en: 'Piezoelectric expansion of copper wire', ar: 'تمدد كهرضغطي لأسلاك النحاس', correct: false },
+            { en: 'Electrolysis of Hub polymer casing', ar: 'تحليل كهربائي لغلاف الـ Hub البوليمري', correct: false },
+            { en: 'Photovoltaic emission from permanent magnets', ar: 'انبعاث ضوئي من المغناطيس الدائم', correct: false }
+          ]
+        },
+        {
+          id: 't2_turn_rotations_trap',
+          tier: 2,
+          category: 'Tricky · Code Behavior',
+          en: 'If you increase the post-reverse turn from "3 rotations" to "12 rotations" at 15% speed, what happens?',
+          ar: 'لو زودت اللف بعد الرجوع من "3 لفات" إلى "12 لفة" بسرعة 15%، إيه اللي هيحصل عمليًا؟',
+          options: [
+            { en: 'Robot spins in place too long, delaying search', ar: 'الروبوت هيفضل يلف مكانه مدة طويلة ويتأخر في البحث', correct: true },
+            { en: 'Ultrasonic sensor range doubles to 60 cm', ar: 'مدى حساس المسافات هيتضاعف لـ 60 سم', correct: false },
+            { en: 'Color sensor ignores black borders', ar: 'حساس الألوان هيتجاهل الحواف السوداء', correct: false },
+            { en: 'Hub switches to battery charging mode', ar: 'الـ Hub هيتحول لوضع شحن البطارية', correct: false }
+          ]
+        },
+        {
+          id: 't2_tpe_thermoplastic',
+          tier: 2,
+          category: 'Tricky · Elastomer Chemistry',
+          en: 'What makes Thermoplastic Elastomers (TPE) in SPIKE tires different from classic vulcanized thermoset rubber?',
+          ar: 'إيه اللي بيميز اللدائن المرنة الحرارية (TPE) في عجلات SPIKE عن المطاط المفلكن التقليدي؟',
+          options: [
+            { en: 'Physical cross-links allow melt reprocessing', ar: 'الروابط الفيزيائية بتسمح بإعادة التشكيل بالحرارة', correct: true },
+            { en: 'Contains zero carbon-hydrogen bonds', ar: 'لا يحتوي على أي روابط كربون-هيدروجين', correct: false },
+            { en: 'Hardens permanently when exposed to water', ar: 'بيتصلب نهائيًا أول ما يلمس المية', correct: false },
+            { en: 'Conducts electricity better than copper', ar: 'بيوصل كهربا أحسن من النحاس', correct: false }
+          ]
+        },
+        {
+          id: 't2_latency_edge_fall',
+          tier: 2,
+          category: 'Tricky · Hybrid Timing',
+          en: 'If patrol speed is raised to 95% while sensor wiring has signal delay, why might the robot overshoot the edge?',
+          ar: 'لو رفعنا سرعة البحث لـ 95% مع وجود تأخير في إشارة الأسلاك، ليه الروبوت ممكن يعدي الحافة؟',
+          options: [
+            { en: 'Stopping distance exceeds border width', ar: 'مسافة التوقف بتكون أكبر من عرض شريط الحافة', correct: true },
+            { en: 'White surface reflection increases to 200%', ar: 'انعكاس السطح الأبيض بيزيد لـ 200%', correct: false },
+            { en: 'Li-Po ions reverse direction mid-run', ar: 'أيونات الليثيوم بتعكس اتجاهها في نص الحركة', correct: false },
+            { en: 'ABS becomes liquid at 95% speed', ar: 'بوليمر ABS بيتحول لسائل عند سرعة 95%', correct: false }
+          ]
+        },
+
+        // --- TIER 3 ---
+        {
+          id: 't3_pzt_curie_trap',
+          tier: 3,
+          category: 'Expert Tricky · Piezoelectrics',
+          en: 'Why would overheating a PZT ultrasonic transducer past its Curie temperature ruin distance readings?',
+          ar: 'ليه تسخين عنصر PZT الفوق صوتي فوق درجة حرارة كوري (Curie Temp) بيبوّظ قياس المسافات؟',
+          options: [
+            { en: 'Crystal symmetry becomes cubic, losing polarity', ar: 'التماثل البلوري بيتحول لمكعب ويفقد الاستقطاب', correct: true },
+            { en: 'Copper wires turn into silicon wafers', ar: 'أسلاك النحاس بتتحول لشرائح سيليكون', correct: false },
+            { en: 'Ultrasonic waves turn into visible red laser', ar: 'الموجات الفوق صوتية بتتحول لليزر أحمر مرئي', correct: false },
+            { en: 'The battery electrolyte freezes solid', ar: 'إلكتروليت البطارية بيتجمد تمامًا', correct: false }
+          ]
+        },
+        {
+          id: 't3_dual_stack_race',
+          tier: 3,
+          category: 'Expert Tricky · Concurrency',
+          en: 'In the SPIKE Sumo code, both "when program starts" and "when D < 30 cm" control motors B+A. What resolves conflict?',
+          ar: 'في كود السومو، مسار البداية ومسار حساس D الاتنين بيتحكموا في مواتير B+A. إيه اللي بيمنع تضاربهم بعد الزق؟',
+          options: [
+            { en: 'Event trigger overrides, then "stop this stack" yields', ar: 'الحدث بيسبق ولما يخلص "stop this stack" بيسلّم التحكم', correct: true },
+            { en: 'Motor A runs forward while Motor B runs backward', ar: 'موتور A بيمشي قدام وموتور B بيرجع لورا', correct: false },
+            { en: 'Color sensor C pauses the ultrasonic sensor', ar: 'حساس اللون C بيوقف حساس المسافات', correct: false },
+            { en: 'The Hub deletes the forever loop automatically', ar: 'الـ Hub بيمسح حلقة forever تلقائيًا', correct: false }
+          ]
+        },
+        {
+          id: 't3_lipo_internal_r',
+          tier: 3,
+          category: 'Expert Tricky · Electrochemistry',
+          en: 'When two motors jump simultaneously from 40% to 80% speed, a weak cell suffers voltage sag primarily due to:',
+          ar: 'لما الموتورين يقفزوا سوا من 40% لـ 80% سرعة، البطارية الضعيفة بيحصلها هبوط جهد أساسًا بسبب:',
+          options: [
+            { en: 'High internal resistance (I × R_int drop)', ar: 'المقاومة الداخلية العالية وهبوط الجهد I × R', correct: true },
+            { en: 'Excessive reflection from the white board', ar: 'الانعكاس الزائد من اللوح الأبيض', correct: false },
+            { en: 'Styrene cross-linking in the Hub case', ar: 'تشابك الستيرين في غلاف الـ Hub', correct: false },
+            { en: 'Ultrasonic echo interference on port D', ar: 'تداخل صدى الموجات على منفذ D', correct: false }
+          ]
+        },
+        {
+          id: 't3_color_led_bandgap',
+          tier: 3,
+          category: 'Expert Tricky · Semiconductors',
+          en: 'The Color Sensor illuminates the board using LEDs made of GaN/GaAs semiconductors. What determines emitted light color?',
+          ar: 'حساس الألوان بينوّر اللوح بليدات مصنوعة من أشباه موصلات GaN/GaAs. إيه اللي بيحدد لون الضوء الخارج؟',
+          options: [
+            { en: 'Semiconductor electronic band gap energy', ar: 'طاقة فجوة النطاق الإلكترونية لشبه الموصل', correct: true },
+            { en: 'Thickness of the TPE rubber wheel', ar: 'سُمك إطار العجلة المطاطي TPE', correct: false },
+            { en: 'Number of rotations in the turn block', ar: 'عدد اللفات في بلوك الدوران', correct: false },
+            { en: 'Atomic mass of the copper motor shaft', ar: 'الكتلة الذرية لعمود الموتور النحاسي', correct: false }
+          ]
+        },
+        {
+          id: 't3_abs_butadiene_graft',
+          tier: 3,
+          category: 'Expert Tricky · Polymer Architecture',
+          en: 'In ABS synthesis, styrene-acrylonitrile (SAN) chains are grafted onto polybutadiene. Why is chemical grafting crucial?',
+          ar: 'في تصنيع ABS، سلاسل SAN بتتطعّم كيميائيًا على البيوتاديين. ليه التطعيم الكيميائي ده حاسم للمتانة؟',
+          options: [
+            { en: 'Prevents phase separation and transfers impact stress', ar: 'بيمنع انفصال الأطوار وبينقل إجهاد الصدمة بأمان', correct: true },
+            { en: 'Makes the bricks soluble in cold water', ar: 'بيخلي القطع تدوب في المية الباردة', correct: false },
+            { en: 'Eliminates the need for pigments', ar: 'بيلغي الحاجة لأي أصباغ لونية', correct: false },
+            { en: 'Turns the polymer into a lithium anode', ar: 'بيحول البوليمر لأنود ليثيوم', correct: false }
+          ]
+        },
+        {
+          id: 't3_ultrasonic_cone_angle',
+          tier: 3,
+          category: 'Expert Tricky · Sensor & Geometry',
+          en: 'A bottle sits at 25 cm but 45° off-center from Ultrasonic Sensor D. Why might the robot miss triggering the 80% surge?',
+          ar: 'إزازة على بعد 25 سم بس بزاوية 45 درجة بعيد عن منتصف حساس D. ليه الروبوت ممكن ما يفعلش اندفاع الـ 80%؟',
+          options: [
+            { en: 'Echo reflects away outside receiver cone angle', ar: 'الصدى بينعكس بعيد بره مخروط استقبال الحساس', correct: true },
+            { en: '25 cm is greater than the 30 cm threshold', ar: 'مسافة 25 سم أكبر من حد الـ 30 سم', correct: false },
+            { en: 'Color sensor C blocks port D interrupts', ar: 'حساس اللون C بيقفل مقاطعات منفذ D', correct: false },
+            { en: 'TPE tires absorb ultrasonic waves', ar: 'عجلات TPE بتمتص الموجات الفوق صوتية', correct: false }
+          ]
+        },
+        {
+          id: 't3_copper_skin_efficiency',
+          tier: 3,
+          category: 'Expert Tricky · Materials Engineering',
+          en: 'Why is high-purity annealed Copper (Cu) preferred over steel alloys for SPIKE motor armature windings?',
+          ar: 'ليه النحاس عالي النقاء (Cu) مفضل عن سبائك الصلب في لف ملفات مواتير SPIKE؟',
+          options: [
+            { en: 'Much lower resistivity reduces I²R Joule heating', ar: 'مقاومته النوعية الأقل بتقلل الفقد الحراري I²R', correct: true },
+            { en: 'Copper is lighter than ABS plastic', ar: 'النحاس أخف وزنًا من بلاستيك ABS', correct: false },
+            { en: 'Steel cannot carry direct current (DC)', ar: 'الصلب لا يمكنه تمرير التيار المستمر', correct: false },
+            { en: 'Copper generates ultrasonic echoes', ar: 'النحاس بيولّد صدى فوق صوتي', correct: false }
+          ]
+        },
+        {
+          id: 't3_reverse_rot_calculation',
+          tier: 3,
+          category: 'Expert Tricky · Code & Kinematics',
+          en: 'If tire diameter is doubled while keeping "move ↓ for 1 rotations" unchanged, how far does the robot reverse at the edge?',
+          ar: 'لو ضاعفنا قطر العجلة مع بقاء بلوك "move ↓ for 1 rotations" زي ما هو، الروبوت هيرجع مسافة قد إيه عند الحافة؟',
+          options: [
+            { en: 'Twice the linear distance (C = π × d)', ar: 'ضعف المسافة الخطية لأن المحيط = π × القطر', correct: true },
+            { en: 'Half the linear distance', ar: 'نصف المسافة الخطية', correct: false },
+            { en: 'Exact same distance regardless of diameter', ar: 'نفس المسافة بالظبط مهما اتغير القطر', correct: false },
+            { en: 'Zero distance because rotation count is 1', ar: 'مسافة صفر لأن عدد اللفات 1', correct: false }
+          ]
+        }
       ];
-      function stopBonusTimer() { if (state.contest.bonusIntervalId) clearInterval(state.contest.bonusIntervalId); }
-      function drawProbabilityQuestion() {
-        const q = QUESTION_BANK[state.contest.usedIds.length % QUESTION_BANK.length];
-        state.contest.usedIds.push(q.id);
-        state.contest.currentQuestion = { ...q, shuffledOptions: [...q.options] };
-        state.contest.answered = false;
+
+      function stopBonusTimer() {
+        if (state.contest.bonusIntervalId) {
+          clearInterval(state.contest.bonusIntervalId);
+          state.contest.bonusIntervalId = null;
+        }
+        state.contest.bonusMode = null;
+        document.getElementById('bonusTimerBadge').classList.add('hidden');
+      }
+
+      // Start 25-second countdown with audio tick + haptic vibration at end
+      function startBonusTimer(mode) {
+        stopBonusTimer();
+        state.contest.bonusMode = mode;
+        state.contest.bonusTimerLeft = 25;
+
+        const badge = document.getElementById('bonusTimerBadge');
+        badge.classList.remove('hidden');
+        badge.textContent = `⏱ Bonus Timer: ${state.contest.bonusTimerLeft}s`;
+        fxEngine.playTimerTick(false);
+
+        state.contest.bonusIntervalId = setInterval(() => {
+          state.contest.bonusTimerLeft -= 1;
+          badge.textContent = `⏱ Bonus Timer: ${Math.max(0, state.contest.bonusTimerLeft)}s`;
+
+          if (state.contest.bonusTimerLeft > 0) {
+            fxEngine.playTimerTick(state.contest.bonusTimerLeft <= 5);
+          }
+
+          if (state.contest.bonusTimerLeft <= 0) {
+            const expiredMode = state.contest.bonusMode;
+            stopBonusTimer();
+            fxEngine.playTimerEnd();
+            handleBonusTimeout(expiredMode);
+          }
+        }, 1000);
+      }
+
+      function handleBonusTimeout(expiredMode) {
+        if (state.contest.answered) return;
+        state.contest.answered = true;
+
+        const player = state.contest.players[state.contest.turnIdx];
+        const feedbackBox = document.getElementById('qFeedbackBox');
+        feedbackBox.classList.remove('hidden');
+
+        if (expiredMode === 'comeback_30') {
+          player.score = Math.max(0, player.score - 3);
+          feedbackBox.className = 'mt-4 rounded-xl p-3.5 text-xs sm:text-sm font-bold border bg-rose-50 text-rose-900 border-rose-200';
+          feedbackBox.innerHTML = `
+            <div class="ltr-block">⏰ Time's up on Comeback Bonus! -3 points deducted. Turn passes to next player.</div>
+            <div class="mt-0.5">⏰ انتهى الـ 25 ثانية لسؤال بونص العودة! تم خصم 3 نقاط، والدور انتقل للاعب التالي.</div>
+          `;
+        } else {
+          feedbackBox.className = 'mt-4 rounded-xl p-3.5 text-xs sm:text-sm font-bold border bg-amber-50 text-amber-950 border-amber-300';
+          feedbackBox.innerHTML = `
+            <div class="ltr-block">⏰ 25s Bonus time expired! Passing turn to the next player.</div>
+            <div class="mt-0.5">⏰ خلصت الـ 25 ثانية بتاعة البونص! الدور انتقل للاعب اللي بعده.</div>
+          `;
+        }
+
+        advanceTurnAfterStep(false);
         renderContestUI();
       }
+
+      function isPlayerEligibleForComeback(playerIdx) {
+        const scores = state.contest.players.map((p) => p.score);
+        const maxScore = Math.max(...scores);
+        const myScore = scores[playerIdx];
+        if (maxScore < 30) return false;
+        return (maxScore - myScore) / maxScore >= 0.3;
+      }
+
+      function getCurrentProgressiveTier() {
+        const totalAnswered = state.contest.players.reduce((sum, p) => sum + p.answeredCount, 0);
+        if (totalAnswered < 6) return 1;
+        if (totalAnswered < 15) return 2;
+        return 3;
+      }
+
+      function drawProbabilityQuestion(forceTier = null, bonusType = null) {
+        stopBonusTimer();
+
+        const allDone = state.contest.players.every((p) => p.answeredCount >= state.contest.maxQuestionsPerPlayer);
+        if (allDone && !bonusType) {
+          state.contest.finished = true;
+          fxEngine.playChampionFanfare();
+          renderContestUI();
+          return;
+        }
+
+        const targetTier = forceTier || getCurrentProgressiveTier();
+        const roll = Math.random();
+        let chosenTier = targetTier;
+        if (!forceTier) {
+          if (targetTier === 1 && roll > 0.72) chosenTier = 2;
+          else if (targetTier === 2 && roll > 0.68) chosenTier = 3;
+        }
+
+        let pool = QUESTION_BANK.filter((q) => q.tier === chosenTier && !state.contest.usedIds.includes(q.id));
+        if (!pool.length) {
+          pool = QUESTION_BANK.filter((q) => !state.contest.usedIds.includes(q.id));
+        }
+        if (!pool.length) {
+          state.contest.usedIds = [];
+          pool = [...QUESTION_BANK];
+        }
+
+        const chosen = pool[Math.floor(Math.random() * pool.length)];
+        state.contest.usedIds.push(chosen.id);
+
+        const shuffledOptions = [...chosen.options].sort(() => Math.random() - 0.5);
+        state.contest.currentQuestion = {
+          ...chosen,
+          shuffledOptions
+        };
+        state.contest.answered = false;
+
+        if (bonusType) {
+          startBonusTimer(bonusType);
+        }
+
+        renderContestUI();
+      }
+
+      function computeStreakMultiplier(streak) {
+        if (streak >= 4) return 2.5;
+        if (streak === 3) return 2.0;
+        if (streak === 2) return 1.5;
+        return 1.0;
+      }
+
+      function advanceTurnAfterStep(countedAsRegularQuestion) {
+        const currentPlayer = state.contest.players[state.contest.turnIdx];
+        if (countedAsRegularQuestion && currentPlayer.answeredCount < state.contest.maxQuestionsPerPlayer) {
+          currentPlayer.answeredCount += 1;
+        }
+
+        for (let step = 1; step <= 3; step++) {
+          const candidateIdx = (state.contest.turnIdx + step) % 3;
+          if (state.contest.players[candidateIdx].answeredCount < state.contest.maxQuestionsPerPlayer) {
+            state.contest.turnIdx = candidateIdx;
+            return;
+          }
+        }
+
+        state.contest.finished = true;
+        fxEngine.playChampionFanfare();
+      }
+
+      function handleContestAnswer(optIdx) {
+        if (state.contest.answered || !state.contest.currentQuestion || state.contest.finished) return;
+        state.contest.answered = true;
+
+        const activeBonus = state.contest.bonusMode;
+        stopBonusTimer();
+
+        const player = state.contest.players[state.contest.turnIdx];
+        const chosenOpt = state.contest.currentQuestion.shuffledOptions[optIdx];
+        const feedbackBox = document.getElementById('qFeedbackBox');
+        feedbackBox.classList.remove('hidden');
+
+        if (activeBonus === 'comeback_30') {
+          if (chosenOpt.correct) {
+            fxEngine.playCorrectAnswer();
+            player.score += 100;
+            player.wrongStreak = 0;
+            feedbackBox.className = 'mt-4 rounded-xl p-3.5 text-xs sm:text-sm font-bold border bg-emerald-50 text-emerald-900 border-emerald-300';
+            feedbackBox.innerHTML = `
+              <div class="ltr-block">🚀 INCREDIBLE COMEBACK! +100 Bonus Points awarded!</div>
+              <div class="mt-0.5">🚀 عودة تاريخية يا بطل! إجابة عبقرية وخدت +100 نقطة بونص كاملة!</div>
+            `;
+          } else {
+            fxEngine.playWrongAnswer();
+            player.score = Math.max(0, player.score - 3);
+            const rightOpt = state.contest.currentQuestion.shuffledOptions.find((o) => o.correct);
+            feedbackBox.className = 'mt-4 rounded-xl p-3.5 text-xs sm:text-sm font-bold border bg-rose-50 text-rose-900 border-rose-200';
+            feedbackBox.innerHTML = `
+              <div class="ltr-block">Comeback Bonus missed! -3 points deducted. Answer: ${rightOpt.en}</div>
+              <div class="mt-0.5">للأسف راحت فرصة البونص واتخصم 3 نقاط. الإجابة الصحيحة: ${rightOpt.ar}.</div>
+            `;
+          }
+          advanceTurnAfterStep(false);
+          renderContestUI();
+          return;
+        }
+
+        if (activeBonus === 'two_wrong') {
+          if (chosenOpt.correct) {
+            fxEngine.playCorrectAnswer();
+            player.score += 25;
+            player.wrongStreak = 0;
+            feedbackBox.className = 'mt-4 rounded-xl p-3.5 text-xs sm:text-sm font-bold border bg-emerald-50 text-emerald-900 border-emerald-300';
+            feedbackBox.innerHTML = `
+              <div class="ltr-block">⚡ Bonus Saved! +25 Recovery Points! Turn passes to next player.</div>
+              <div class="mt-0.5">⚡ عاش يا بطل! لحقت البونص في الوقت وخدت +25 نقطة إنقاذ، والدور للي بعده.</div>
+            `;
+          } else {
+            fxEngine.playWrongAnswer();
+            const rightOpt = state.contest.currentQuestion.shuffledOptions.find((o) => o.correct);
+            feedbackBox.className = 'mt-4 rounded-xl p-3.5 text-xs sm:text-sm font-bold border bg-rose-50 text-rose-900 border-rose-200';
+            feedbackBox.innerHTML = `
+              <div class="ltr-block">Bonus missed! Turn passes to next player. Answer: ${rightOpt.en}</div>
+              <div class="mt-0.5">راحت فرصة البونص والدور انتقل للاعب التالي. الإجابة الصحيحة: ${rightOpt.ar}.</div>
+            `;
+          }
+          advanceTurnAfterStep(false);
+          renderContestUI();
+          return;
+        }
+
+        if (chosenOpt.correct) {
+          fxEngine.playCorrectAnswer();
+          player.streak += 1;
+          player.wrongStreak = 0;
+          const mult = computeStreakMultiplier(player.streak);
+          const tierBase = state.contest.currentQuestion.tier === 3 ? 30 : state.contest.currentQuestion.tier === 2 ? 25 : 20;
+          const earned = Math.round(tierBase * mult);
+          player.score += earned;
+
+          const praiseLines = [
+            'عاش يا بطل! إجابة دقيقة وسرعة بديهة عالية.',
+            'ممتاز! ربط ذكي بين الكيمياء والروبوت.',
+            'أداء عالمي! استمر في سلسلة الانتصارات.'
+          ];
+          const praise = praiseLines[player.streak % praiseLines.length];
+
+          feedbackBox.className = 'mt-4 rounded-xl p-3.5 text-xs sm:text-sm font-bold border bg-emerald-50 text-emerald-900 border-emerald-200';
+          feedbackBox.innerHTML = `
+            <div class="ltr-block">Correct! +${earned} pts (Streak x${player.streak} → ${mult}x multiplier)</div>
+            <div class="mt-0.5">${praise} خدت ${earned} نقطة (سلسلة انتصارات: ${player.streak} — مضاعف ${mult}x).</div>
+          `;
+
+          advanceTurnAfterStep(true);
+          renderContestUI();
+        } else {
+          fxEngine.playWrongAnswer();
+          player.streak = 0;
+          player.wrongStreak += 1;
+          const rightOpt = state.contest.currentQuestion.shuffledOptions.find((o) => o.correct);
+
+          if (player.wrongStreak >= 2) {
+            player.wrongStreak = 0;
+            if (player.answeredCount < state.contest.maxQuestionsPerPlayer) {
+              player.answeredCount += 1;
+            }
+            feedbackBox.className = 'mt-4 rounded-xl p-3.5 text-xs sm:text-sm font-bold border bg-amber-50 text-amber-950 border-amber-300';
+            feedbackBox.innerHTML = `
+              <div class="ltr-block">2 Wrong in a row! Immediate 25-Second Recovery Bonus Question triggered!</div>
+              <div class="mt-0.5">إجابتين غلط ورا بعض! جالك سؤال بونص إنقاذ لازم تحله في 25 ثانية بس وإلا الدور يروح للي بعدك!</div>
+            `;
+            drawProbabilityQuestion(3, 'two_wrong');
+            return;
+          }
+
+          feedbackBox.className = 'mt-4 rounded-xl p-3.5 text-xs sm:text-sm font-bold border bg-rose-50 text-rose-900 border-rose-200';
+          feedbackBox.innerHTML = `
+            <div class="ltr-block">Incorrect! Streak reset to 0. Answer: ${rightOpt.en}</div>
+            <div class="mt-0.5">إجابة غير موفقة والـ Streak رجع لصفر. الإجابة الصحيحة: ${rightOpt.ar} (${rightOpt.en}).</div>
+          `;
+
+          advanceTurnAfterStep(true);
+          renderContestUI();
+        }
+      }
+
+      document.getElementById('acceptComebackBtn').addEventListener('click', () => {
+        if (state.contest.finished || state.contest.bonusMode) return;
+        document.getElementById('qFeedbackBox').classList.add('hidden');
+        drawProbabilityQuestion(3, 'comeback_30');
+        showToast('بدأ تحدي بونص العودة (25 ثانية): +100 نقطة للصح أو -3 للغلط!', 'warn');
+      });
+
       function renderContestUI() {
-        const p = state.contest.players[state.contest.turnIdx];
-        document.getElementById('playersGrid').innerHTML = state.contest.players.map((pl, i) => `<div class="rounded-xl p-3 border ${i===state.contest.turnIdx?'bg-amber-50 border-amber-400':'bg-slate-50 border-slate-200'}"><div class="font-extrabold text-xs">${pl.name}</div><div class="text-sm font-black mt-1">Score: ${pl.score}</div></div>`).join('');
-        const q = state.contest.currentQuestion; if (!q) return;
+        const tier = getCurrentProgressiveTier();
+        const tierNames = {
+          1: 'Stage 1 (Foundation)',
+          2: 'Stage 2 (Intermediate)',
+          3: 'Stage 3 (Expert Tricky)'
+        };
+        document.getElementById('difficultyIndicatorBadge').textContent = `Difficulty: ${tierNames[tier]}`;
+
+        const playersGrid = document.getElementById('playersGrid');
+        playersGrid.innerHTML = state.contest.players
+          .map((p, idx) => {
+            const isTurn = !state.contest.finished && idx === state.contest.turnIdx;
+            const nextMult = computeStreakMultiplier(p.streak + 1);
+            return `
+              <div class="rounded-xl p-3 border ${isTurn ? 'bg-amber-50 border-amber-400 ring-2 ring-amber-200' : 'bg-slate-50 border-slate-200'}">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <input type="text" data-player-idx="${idx}" value="${p.name}" class="player-name-input w-full bg-white border border-slate-300 rounded-lg px-2 py-1 text-xs font-extrabold text-slate-900" />
+                  ${isTurn ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-400 text-slate-950 shrink-0">TURN / دوره</span>' : ''}
+                </div>
+                <div class="flex items-center justify-between text-xs mt-2">
+                  <span class="font-bold text-slate-600">Score: <strong class="text-slate-950 text-sm">${p.score}</strong></span>
+                  <span class="font-extrabold text-indigo-700">Qs: ${p.answeredCount} / ${state.contest.maxQuestionsPerPlayer}</span>
+                  <span class="font-extrabold text-orange-600">🔥 ${p.streak} (${computeStreakMultiplier(p.streak)}x)</span>
+                </div>
+                <div class="text-[10px] text-slate-500 mt-1 flex items-center justify-between">
+                  <span>Next Streak Bonus: <strong>${nextMult}x</strong></span>
+                  <span>Wrong Streak: <strong>${p.wrongStreak}/2</strong></span>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        playersGrid.querySelectorAll('.player-name-input').forEach((inp) => {
+          inp.addEventListener('change', (e) => {
+            const i = parseInt(e.currentTarget.getAttribute('data-player-idx'), 10);
+            state.contest.players[i].name = e.currentTarget.value.trim() || `Player ${i + 1}`;
+          });
+        });
+
+        const comebackBanner = document.getElementById('comebackOfferBanner');
+        if (!state.contest.finished && !state.contest.bonusMode && isPlayerEligibleForComeback(state.contest.turnIdx)) {
+          comebackBanner.classList.remove('hidden');
+        } else {
+          comebackBanner.classList.add('hidden');
+        }
+
+        const winnerPanel = document.getElementById('contestWinnerPanel');
+        const qContainer = document.getElementById('questionCardContainer');
+        if (state.contest.finished) {
+          stopBonusTimer();
+          comebackBanner.classList.add('hidden');
+          qContainer.classList.add('hidden');
+          winnerPanel.classList.remove('hidden');
+
+          const sorted = [...state.contest.players].sort((a, b) => b.score - a.score);
+          const champ = sorted[0];
+          document.getElementById('winnerHeadlineAr').textContent = `ألف مبروك للبطل المتوّج: ${champ.name} برصيد ${champ.score} نقطة!`;
+          document.getElementById('winnerSubMessageAr').textContent =
+            'أداء استثنائي جمع بين سرعة البديهة في برمجة بلوكات SPIKE Prime والفهم العميق لكيمياء المواد والـ Redox والبوليمرات. تستحق اللقب عن جدارة!';
+
+          document.getElementById('finalStandingsList').innerHTML = sorted
+            .map(
+              (pl, rank) => `
+              <div class="rounded-xl p-3 bg-white/10 border border-white/15">
+                <div class="text-xs font-black text-amber-300">#${rank + 1} · ${pl.name}</div>
+                <div class="text-lg font-black text-white mt-1">${pl.score} pts</div>
+              </div>
+            `
+            )
+            .join('');
+          return;
+        } else {
+          winnerPanel.classList.add('hidden');
+          qContainer.classList.remove('hidden');
+        }
+
+        const q = state.contest.currentQuestion;
+        if (!q) return;
+
+        const activeP = state.contest.players[state.contest.turnIdx];
+        const qNumDisplay = Math.min(state.contest.maxQuestionsPerPlayer, activeP.answeredCount + 1);
+        const modeTag =
+          state.contest.bonusMode === 'comeback_30'
+            ? '⚡ COMEBACK BONUS (+100 / -3)'
+            : state.contest.bonusMode === 'two_wrong'
+            ? '⚡ 25s RECOVERY BONUS'
+            : `${q.category} · Tier ${q.tier}`;
+
+        document.getElementById('qCategoryBadge').textContent = modeTag;
+        document.getElementById('qActivePlayerBadge').textContent = `دور: ${activeP.name} (${qNumDisplay} / ${state.contest.maxQuestionsPerPlayer})`;
         document.getElementById('qTitleEn').textContent = q.en;
         document.getElementById('qExplainAr').textContent = q.ar;
-        const grid = document.getElementById('qOptionsGrid');
-        grid.innerHTML = q.shuffledOptions.map((o, idx) => `<button type="button" data-idx="${idx}" class="text-left rounded-xl p-3.5 border bg-white hover:bg-slate-50 font-bold text-sm cursor-pointer">${o.en} — <span class="text-xs text-slate-500">${o.ar}</span></button>`).join('');
-        grid.querySelectorAll('button').forEach((b) => b.addEventListener('click', (e) => {
-          const opt = q.shuffledOptions[Number(e.currentTarget.dataset.idx)];
-          if (opt.correct) { p.score += 20; fxEngine.playCorrectAnswer(); } else { fxEngine.playWrongAnswer(); }
-          state.contest.turnIdx = (state.contest.turnIdx + 1) % 3;
-          drawProbabilityQuestion();
-        }));
+
+        const optGrid = document.getElementById('qOptionsGrid');
+        optGrid.innerHTML = q.shuffledOptions
+          .map((opt, idx) => {
+            let extraCls = 'bg-white hover:bg-slate-50 border-slate-300 text-slate-900';
+            if (state.contest.answered) {
+              if (opt.correct) {
+                extraCls = 'bg-emerald-50 border-emerald-500 text-emerald-950 ring-2 ring-emerald-200';
+              } else {
+                extraCls = 'bg-slate-50 border-slate-200 text-slate-500 opacity-80';
+              }
+            }
+            return `
+              <button type="button" data-opt-idx="${idx}" class="quiz-opt-btn text-left rounded-xl p-3.5 border transition cursor-pointer ${extraCls}">
+                <div class="ltr-block text-sm font-extrabold">${String.fromCharCode(65 + idx)}) ${opt.en}</div>
+                <div class="text-[11px] font-medium opacity-75 mt-1">${opt.ar}</div>
+              </button>
+            `;
+          })
+          .join('');
+
+        optGrid.querySelectorAll('.quiz-opt-btn').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            const idx = parseInt(e.currentTarget.getAttribute('data-opt-idx'), 10);
+            handleContestAnswer(idx);
+          });
+        });
       }
-      document.getElementById('nextProbQuestionBtn').addEventListener('click', drawProbabilityQuestion);
-      document.getElementById('resetContestBtn').addEventListener('click', () => {
-        state.contest.players.forEach((pl) => { pl.score = 0; });
-        state.contest.turnIdx = 0;
+
+      document.getElementById('nextProbQuestionBtn').addEventListener('click', () => {
+        if (state.contest.finished) return;
+        fxEngine.playBlockSnap();
+        document.getElementById('qFeedbackBox').classList.add('hidden');
         drawProbabilityQuestion();
       });
 
+      document.getElementById('resetContestBtn').addEventListener('click', () => {
+        fxEngine.playBlockSnap();
+        stopBonusTimer();
+        state.contest.players.forEach((p) => {
+          p.score = 0;
+          p.streak = 0;
+          p.wrongStreak = 0;
+          p.answeredCount = 0;
+        });
+        state.contest.turnIdx = 0;
+        state.contest.usedIds = [];
+        state.contest.finished = false;
+        document.getElementById('qFeedbackBox').classList.add('hidden');
+        drawProbabilityQuestion();
+        showToast('تم بدء مسابقة جديدة (8 أسئلة متدرجة لكل لاعب).', 'info');
+      });
+
+      // -----------------------------------------------------------------------
+      // 9. INITIALIZATION & START LOOP
+      // -----------------------------------------------------------------------
       window.addEventListener('load', () => {
         updateMaterialDescriptions();
         layoutBlocksCleanly();
